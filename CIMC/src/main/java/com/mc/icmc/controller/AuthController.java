@@ -1,5 +1,6 @@
 package com.mc.icmc.controller;
-
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
 import com.mc.icmc.dto.request.ActionsRequest;
 import com.mc.icmc.dto.request.LoginRequest;
 import com.mc.icmc.dto.request.RegisterEmployeRequest;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import com.mc.icmc.dto.request.VerifyEmailRequest;
 import java.util.List;
 import java.util.Map;
-
+import com.mc.icmc.domain.Users;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -71,13 +72,21 @@ public class AuthController {
      * @return LoginResponse avec le token JWT et les informations utilisateur
      */
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
-        LoginResponse response = authService.login(loginRequest);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) {
+        LoginResponse loginResponse = authService.login(loginRequest);
+
+         Cookie jwtCookie = new Cookie("jwt", loginResponse.token());
+        jwtCookie.setHttpOnly(true);
+        jwtCookie.setSecure(true);
+        jwtCookie.setPath("/");
+        jwtCookie.setMaxAge(24 * 60 * 60);
+
+        response.addCookie(jwtCookie);
+
+        return ResponseEntity.ok(loginResponse);
     }
 
-    // récupérer tous les users triés
-    @GetMapping("/users")
+     @GetMapping("/users")
     public List<UserResponse> getAllUsers() {
         return authService.getAllUsersOrderBySortOrderDesc();
     }
@@ -96,8 +105,7 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    //les service de mot de passe oublie
-    @PostMapping("/forgot-password")
+     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestParam String email) {
 
         authService.forgotPassword(email);
@@ -115,7 +123,9 @@ public class AuthController {
         boolean isValid = authService.verifyResetKey(email, key);
         return ResponseEntity.ok(isValid ? "Clé valide." : "Clé invalide.");
     }
-
+    public static class ChangePasswordRequest {
+        public String newPassword;
+    }
     @PostMapping("/reset-password")
     public ResponseEntity<?> resetPassword(
             @RequestParam String email,
@@ -131,8 +141,34 @@ public class AuthController {
                         "message", "Mot de passe réinitialisé avec succès"
                 )
         );
+    }@PutMapping("/change-admin-password")
+    public ResponseEntity<?> changeAdminPassword(@RequestBody ChangePasswordRequest request) {
+        String adminEmail = "admin@company.com";
+        Users admin = authService.getUserByEmail(adminEmail);
+
+        if (admin == null) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("success", false, "message", "Admin non trouvé")
+            );
+        }
+
+        authService.updatePassword(admin.getId(), request.newPassword);
+
+        return ResponseEntity.ok(
+                Map.of("success", true, "message", "Mot de passe admin mis à jour avec succès")
+        );
     }
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletResponse response) {
+        Cookie cookie = new Cookie("jwt", null);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(true);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        response.addCookie(cookie);
 
-
-
+        return ResponseEntity.ok(
+                Map.of("success", true, "message", "Déconnexion réussie")
+        );
+    }
 }

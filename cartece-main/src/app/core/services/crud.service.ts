@@ -21,6 +21,14 @@ export abstract class CrudService<T, ID> implements CrudOperations<T, ID> {
   protected readonly resourceEndpoint!: string;
  
   
+   protected getHeaders() {
+    const token = localStorage.getItem('token');
+    return {
+      headers: new HttpHeaders({
+        Authorization: `Bearer ${token}`
+      })
+    };
+  }
   create(t: T| FormData): Observable<T> {
     return this._http.post<T>(`${environment.apiUrl}${this.resourceEndpoint}/`, t);
   }

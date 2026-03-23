@@ -223,4 +223,14 @@
             <column name="residence_date" type="VARCHAR(255)"/>
         </addColumn>
     </changeSet>
+    <changeSet author="ASUS (generated)" id="1773798002600-1">
+        <addColumn tableName="commercant">
+            <column name="refus_reason" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="ASUS (generated)" id="1773798002600-2">
+        <addColumn tableName="commercant">
+            <column name="status" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>

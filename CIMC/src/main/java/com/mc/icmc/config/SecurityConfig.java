@@ -11,10 +11,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import java.util.List;
 
 @Configuration
+@EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -38,34 +39,38 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
-    }
-
-    @Bean
+    }@Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                //  Active le CORS défini ci-dessus
-                .cors().configurationSource(corsConfigurationSource()).and()
-                .csrf().disable()
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
+
+                        //  PUBLIC
                         .requestMatchers(
-                                "/api/v1/auth/register",
-                                "/api/v1/auth/login",
-                                "/api/v1/roles/",
-                                "/api/v1/roles/**",
-                                "/api/v1/modules/",
-                                "/api/v1/logs/",
-                                "/mail/send",
-                                "/api/v1/actions/",
                                 "/api/v1/auth/**",
-                                "/api/nationalites/**",
-                                "/api/v1/commercants/**",
-                                "/api/v1/commercants/profile/**"
+                                "/api/nationalites/**"
                         ).permitAll()
-                        .anyRequest().authenticated()
+
+                        //  COMMERCANT + ADMIN (profile)
+                        .requestMatchers(
+                                "/api/v1/commercants/create-profile/**",
+                                "/api/v1/commercants/profile/**"
+                        ).hasAnyRole("COMMERCANT", "ADMIN")
+
+                        // ADMIN
+                        .requestMatchers(
+                                "/api/v1/commercants/{id}/accept",
+                                "/api/v1/commercants/{id}/refuse",
+                                "/api/v1/commercants/{id}",
+                                "/api/v1/commercants"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers("/api/v1/users/**").hasRole("ADMIN")
+
+                         .anyRequest().authenticated()
                 )
-                // Place le filtre JWT avant le filtre d'authentification par défaut
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
-    }
-}
+    }}

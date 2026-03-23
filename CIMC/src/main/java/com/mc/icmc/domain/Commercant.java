@@ -55,7 +55,11 @@ public class Commercant implements Serializable {
     @Column(name = "rep_nationality")
     private String repNationality;
 
+    @Column(name = "status")
+    private String status; // PENDING / ACCEPTED / REFUSED
 
+    @Column(name = "refus_reason")
+    private String refusReason;
 
     // Relation One-to-One avec Users
     @OneToOne(fetch = FetchType.LAZY)

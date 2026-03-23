@@ -3,7 +3,7 @@ package com.mc.icmc.controller;
 import com.mc.icmc.domain.Commercant;
 import com.mc.icmc.dto.response.CommercantResponse;
 import com.mc.icmc.service.ICommercantService;
-import com.mc.icmc.service.IAuthService; // ✅ إضافة الواجهة
+import com.mc.icmc.service.IAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +37,8 @@ public class CommercantController {
                 c.getAddress(),
                 c.getLegalForm(),
                 c.getRepName(),
-                c.getRepNationality()
+                c.getRepNationality(),
+                c.getStatus()
         );
         return ResponseEntity.ok(response);
     }
@@ -60,7 +61,8 @@ public class CommercantController {
                 updated.getAddress(),
                 updated.getLegalForm(),
                 updated.getRepName(),
-                updated.getRepNationality()
+                updated.getRepNationality(),
+                updated.getStatus()
         );
         return ResponseEntity.ok(response);
     }
@@ -90,13 +92,33 @@ public class CommercantController {
                 saved.getAddress(),
                 saved.getLegalForm(),
                 saved.getRepName(),
-                saved.getRepNationality()
+                saved.getRepNationality(),
+                saved.getStatus()
         );
 
         return ResponseEntity.ok(response);
     }
 
-     @GetMapping("/")
+    @GetMapping("/{id}")
+    public CommercantResponse getOne(@PathVariable Long id){
+        return commercantService.getOne(id);
+    }
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id){
+        commercantService.delete(id);
+    }
+    @PutMapping("/{id}/accept")
+    public CommercantResponse accept(@PathVariable Long id){
+        return commercantService.accept(id);
+    }
+    @PutMapping("/{id}/refuse")
+    public CommercantResponse refuse(
+            @PathVariable Long id,
+            @RequestParam String reason) {
+
+        return commercantService.refuse(id, reason);
+    }
+    @GetMapping
     public List<CommercantResponse> getAllCommercants() {
         return commercantService.findAllResponse();
     }

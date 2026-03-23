@@ -15,4 +15,7 @@ public interface ICommercantService {
     List<CommercantResponse> findAllResponse();
     Commercant findByUserId(Long userId);
     Commercant updateProfile(Long userId, Commercant updatedProfile);
+    CommercantResponse getOne(Long id);
+    CommercantResponse accept(Long id);
+    CommercantResponse refuse(Long id, String reason);
 }

@@ -31,3 +31,5 @@ public class RoleModuleAction {
     @JoinColumn(name = "action_id")
     private Actions action;
 }
+
+

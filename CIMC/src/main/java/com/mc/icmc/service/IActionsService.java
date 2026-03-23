@@ -9,19 +9,14 @@ import java.util.UUID;
 
 public interface IActionsService {
 
-    // Créer une nouvelle action
-    ActionsResponse createAction(ActionsRequest request);
+     ActionsResponse createAction(ActionsRequest request);
 
-    // Mettre à jour une action existante par ID
-    ActionsResponse updateAction(Long actionId, ActionsRequest request);
+     ActionsResponse updateAction(Long actionId, ActionsRequest request);
 
-    // Récupérer une action par ID
-    ActionsResponse getActionById(Long actionId);
+     ActionsResponse getActionById(Long actionId);
 
 
-    // Récupérer toutes les actions
-    List<ActionsResponse> getAllActions();
+     List<ActionsResponse> getAllActions();
 
-    // Supprimer une action par ID
-    void deleteAction(Long actionId);
+     void deleteAction(Long actionId);
 }

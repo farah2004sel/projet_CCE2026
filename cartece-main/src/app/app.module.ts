@@ -10,10 +10,11 @@ import { FooterComponent } from './widgets/footer/footer.component';
 import { HomeComponent } from './widgets/home/home.component';
 import { LayoutComponent } from './widgets/layout/layout.component';
 
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule ,HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
+import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 
 
 @NgModule({
@@ -31,10 +32,21 @@ import { ToastrModule } from 'ngx-toastr';
     ReactiveFormsModule,
     FormsModule,
     AuthModule,
-    ToastrModule.forRoot(),
+    ToastrModule.forRoot({
+        positionClass: 'toast-top-center',
+        timeOut: 4000,
+        progressBar: true,
+        closeButton: true
+    }),
     BrowserAnimationsModule,
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -14,5 +14,6 @@ public record CommercantResponse(
         String address,
         String legalForm,
         String repName,
-        String repNationality
+        String repNationality,
+        String status
 ) implements Serializable {}

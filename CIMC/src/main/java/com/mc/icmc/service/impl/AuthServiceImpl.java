@@ -20,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import com.mc.icmc.domain.Users;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -269,30 +270,25 @@ public class AuthServiceImpl implements IAuthService {
     @Override
     public boolean verifyConfirmeCompte(String email, String code) {
 
-        // 1️ Chercher user par email
-        Users user = userRepository.findByUserEmail(email)
+         Users user = userRepository.findByUserEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        // 2 Vérifier si code correspond
-        if (user.getUserCode() == null || !user.getUserCode().equals(code)) {
+         if (user.getUserCode() == null || !user.getUserCode().equals(code)) {
             System.out.println("VERIFICATION FAILED: Code mismatch. Expected: " + user.getUserCode() + ", Got: " + code);
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,"Code invalide");
         }
 
-        // 3️ Vérifier expiration
-        if (user.getUserCodeDateExp() == null ||
+         if (user.getUserCodeDateExp() == null ||
                 user.getUserCodeDateExp().isBefore(LocalDateTime.now())) {
             System.out.println("VERIFICATION FAILED: Code expired. Exp Date: " + user.getUserCodeDateExp() + ", Now: " + LocalDateTime.now());
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,"Code expiré");
         }
 
-        // 4️ Confirmer le compte
-        user.setUserConfirmedAt(LocalDateTime.now());
+         user.setUserConfirmedAt(LocalDateTime.now());
 
-        // 5️ Nettoyer le code
-        user.setUserCode(null);
+         user.setUserCode(null);
         user.setUserCodeDateExp(null);
 
         userRepository.save(user);
@@ -310,8 +306,7 @@ public class AuthServiceImpl implements IAuthService {
             throw new RuntimeException("Clé invalide ou expirée.");
         }
 
-        // Encoder le nouveau mot de passe
-        user.setUserPassword(passwordEncoder.encode(newPassword));
+         user.setUserPassword(passwordEncoder.encode(newPassword));
 
         // Supprimer la clé après usage
         user.setUserKey(null);
@@ -368,5 +363,16 @@ public class AuthServiceImpl implements IAuthService {
     public Users getUserById(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable avec id: " + userId));
+    }
+    @Override
+    public void updatePassword(Long userId, String newPassword) {
+        Users user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        user.setUserPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+    }
+     @Override
+    public Users getUserByEmail(String email) {
+        return userRepository.findByUserEmail(email).orElse(null);
     }
 }

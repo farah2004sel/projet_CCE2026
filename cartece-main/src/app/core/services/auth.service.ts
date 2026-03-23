@@ -7,6 +7,7 @@ import { CrudService } from './crud.service';
 import { LoginRequest, LoginResponse } from '../models/auth.model';
 import { CookieService } from 'ngx-cookie-service';
 import { Profile } from '../models/profile.model';
+import { LocalStorageService } from 'src/app/shared/local-storage.service';
 export interface Nationalite {
   id: number;
   nom: string;
@@ -19,7 +20,11 @@ export interface Nationalite {
 export class AuthService extends CrudService<ApiResponse<any>, number> {
   private profileUrl = `${environment.apiUrl}/v1/commercants`;
   private baseUrl = `${environment.apiUrl}/v1/auth`;
-constructor(private http: HttpClient,private cookieService: CookieService) {
+constructor(
+  private http: HttpClient,
+  private cookieService: CookieService,
+  private localStorageService : LocalStorageService
+) {
     super();
   }
 
@@ -120,4 +125,15 @@ createProfile(userId: number, payload: any): Observable<any> {
   return this.http.post(`${this.profileUrl}/create-profile/${userId}`, payload);
 }
 
+getUser() {
+  const data = this.localStorageService.getData('userConnected'); 
+  if (!data) return null;
+
+  try {
+    return JSON.parse(data); 
+  } catch (error) {
+    console.error('Erreur parsing userConnected', error);
+    return null;
+  }
+}
 }

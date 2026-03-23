@@ -12,11 +12,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
+import lombok.ToString;
 
 @Entity
 @Data
 @AllArgsConstructor
+@ToString(exclude = "roleModuleActions")
 @NoArgsConstructor
 @Table(name = "roles")
 public class Roles implements Serializable {

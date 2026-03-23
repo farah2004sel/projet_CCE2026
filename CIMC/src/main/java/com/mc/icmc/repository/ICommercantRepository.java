@@ -7,4 +7,5 @@ import java.util.Optional;
 @Repository
 public interface ICommercantRepository extends JpaRepository<Commercant, Long> {
     Optional<Commercant> findByUser_Id(Long userId);
+    boolean existsByUser_Id(Long userId);
 }

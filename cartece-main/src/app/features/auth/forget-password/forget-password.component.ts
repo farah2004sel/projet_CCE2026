@@ -14,7 +14,7 @@ export class ForgotPasswordComponent {
   successMessage = '';
   errorMessage = '';
 
-  step = 1; // 1 = email , 2 = reset password
+  step = 1;   
   loading = false;
   constructor(
     private fb: FormBuilder,

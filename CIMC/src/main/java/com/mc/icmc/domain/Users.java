@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+import lombok.ToString;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,6 +16,7 @@ import java.util.UUID;
 @Entity
 @Data
 @AllArgsConstructor
+@ToString(exclude = "role")
 @NoArgsConstructor
 @Table(name = "users")
 public class Users implements Serializable {

@@ -10,14 +10,13 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(
-        unmappedTargetPolicy = ReportingPolicy.IGNORE,
         componentModel = MappingConstants.ComponentModel.SPRING,
-        uses = {IRolesMapper.class} //  on indique qu'on utilisera le mapper des rôles
+        unmappedTargetPolicy = ReportingPolicy.IGNORE,
+        uses = {IRolesMapper.class}
 )
 public interface IUserMapper {
 
-    // Request -> Entity (RegisterRequest vers Users)
-    default Users toEntity(RegisterRequest request) {
+     default Users toEntity(RegisterRequest request) {
         if (request == null) return null;
 
         Users user = new Users();
@@ -26,15 +25,13 @@ public interface IUserMapper {
         user.setUserPassword(request.getPassword());
         user.setUserFirstName(request.getFirstName());
         user.setUserLastName(request.getLastName());
-
         user.setUserPhone(request.getPhone());
         user.setUserKey(request.getKey());
         user.setUserCode(request.getCode());
         return user;
     }
 
-    // Request -> Entity (RegisterRequest vers Users)
-    default Users RegisterEmployeToEntity(RegisterEmployeRequest request) {
+     default Users registerEmployeToEntity(RegisterEmployeRequest request) {
         if (request == null) return null;
 
         Users user = new Users();
@@ -43,14 +40,13 @@ public interface IUserMapper {
         user.setUserPassword(request.getPassword());
         user.setUserFirstName(request.getFirstName());
         user.setUserLastName(request.getLastName());
-
         user.setUserPhone(request.getPhone());
         user.setUserKey(request.getKey());
         user.setUserCode(request.getCode());
         return user;
     }
 
-    //  Entity -> Response (Users vers UserResponse)
+     @Mapping(target = "roleName", source = "role.roleName")
     @Mapping(target = "role", source = "role")
     UserResponse toResponse(Users users);
 }

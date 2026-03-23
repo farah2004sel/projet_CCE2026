@@ -80,7 +80,7 @@ export class RegisterComponent implements OnInit {
       username: formValue.email,       
       email: formValue.email,          
       password: formValue.password,    
-      roleId: 2,                       
+      roleId: 1,                       
       nationaliteId: Number(formValue.nationaliteId), 
       phone: formValue.telephone,
       typePersonne: formValue.type     

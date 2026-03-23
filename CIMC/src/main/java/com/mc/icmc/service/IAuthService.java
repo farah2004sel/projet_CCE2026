@@ -11,6 +11,7 @@ import com.mc.icmc.domain.Users;
 import java.util.List;
 
 public interface IAuthService {
+    Users getUserByEmail(String email);
 
     RegisterResponse register(RegisterRequest request);
 
@@ -35,4 +36,6 @@ public interface IAuthService {
     void resetPassword(String email, String key, String newPassword);
     void resendVerificationCode(String email);
     Users getUserById(Long userId);
+     void updatePassword(Long userId, String newPassword);
+
 }

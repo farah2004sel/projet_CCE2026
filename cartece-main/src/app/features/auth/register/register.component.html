@@ -13,8 +13,7 @@
 
       <form [formGroup]="RegisterForm" (ngSubmit)="onSubmit()" class="auth-form">
 
-        <!-- TYPE PERSONNE SELECTOR (Advanced Cards) -->
-        <div class="type-selector mb-4">
+         <div class="type-selector mb-4">
           <div class="card-option" [class.active]="RegisterForm.get('type')?.value === 'physique'"
             (click)="RegisterForm.get('type')?.setValue('physique')">
             <i class='bx bx-user'></i>

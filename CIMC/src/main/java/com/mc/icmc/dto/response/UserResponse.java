@@ -10,7 +10,7 @@ public record UserResponse(
         String userEmail,
         String userFirstName,
         String userLastName,
-
+        String roleName,
         String userPhone,
         String userKey,
         String userCode,
