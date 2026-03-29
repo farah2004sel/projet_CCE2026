@@ -90,9 +90,9 @@ export class EditProfileComponent implements OnInit {
   }
 
   save(): void {
-
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
+      this.toastr.error('Veuillez remplir tous les champs obligatoires');
       return;
     }
 
@@ -111,8 +111,7 @@ export class EditProfileComponent implements OnInit {
 
         this.toastr.success('Profil enregistré avec succès');
 
-        this.router.navigate(['/accueil/commercant']);
-
+        this.router.navigate(['/commercant/dashboard']);
       },
       error: () => {
 

@@ -1,45 +1,83 @@
-<div class="container py-5">
-    <h2 class="fw-bold mb-4">Mes Demandes</h2>
-  
-    <div class="table-responsive">
-      <table class="table table-striped align-middle">
-        <thead>
-          <tr>
-            <th>Référence</th>
-            <th>Type</th>
-            <th>Date</th>
-            <th>Statut</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-  
-        <tbody>
-          <tr *ngFor="let req of requests">
-            <td>{{ req.reference }}</td>
-            <td>{{ req.type }}</td>
-            <td>{{ req.date }}</td>
-  
-            <td>
-              <span
-                class="badge"
-                [ngClass]="{
-                  'bg-warning': req.status === 'En attente',
-                  'bg-primary': req.status === 'Traitement',
-                  'bg-success': req.status === 'Validé',
-                  'bg-danger': req.status === 'Refusé'
-                }"
-              >
-                {{ req.status }}
-              </span>
-            </td>
-  
-            <td>
-              <button class="btn btn-sm btn-outline-primary">
-                <i class="bx bx-edit-alt"></i>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+<div class="card border-0 shadow-sm rounded-4 p-4 animate__animated animate__fadeIn">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Mes Demandes</h2>
+
+    <!-- ✅ création -->
+    <button routerLink="/accueil/commercant/new-request"
+            class="btn btn-danger rounded-pill px-4"
+            style="background: #ff4d29; border: none;">
+      <i class="bx bx-plus me-1"></i> Nouvelle Demande
+    </button>
   </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Référence</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Statut</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let req of requests">
+          <td class="fw-bold">{{ req.reference }}</td>
+          <td>{{ req.type }}</td>
+          <td>{{ req.dateAdded | date:'dd/MM/yyyy' }}</td>
+
+          <!-- ✅ statut -->
+          <td>
+            <span class="badge px-3 py-2 rounded-pill"
+              [ngClass]="{
+                'text-secondary': req.status === 'Annulée',
+                'bg-warning text-dark': req.status === 'En attente',
+                'bg-primary': req.status === 'Traitement',
+                'bg-success': req.status === 'Validé',
+                'bg-danger': req.status === 'Refusé'
+              }">
+              {{ req.status }}
+            </span>
+          </td>
+
+          <!-- ✅ actions -->
+          <td class="text-center">
+
+            <!-- Voir -->
+            <button class="btn btn-sm btn-primary me-1"
+                    (click)="viewDetails(req)">
+              <i class="bx bx-show-alt"></i>
+            </button>
+
+            <!-- Modifier -->
+            <button class="btn btn-sm btn-success me-1"
+                    [disabled]="req.status !== 'En attente'"
+                    [ngClass]="{'opacity-50': req.status !== 'En attente'}"
+                    (click)="editRequest(req)">
+              <i class="bx bx-edit-alt"></i>
+            </button>
+
+            <!-- Annuler -->
+            <button class="btn btn-sm btn-danger"
+                    [disabled]="req.status !== 'En attente'"
+                    (click)="cancelRequest(req)">
+              <i class="bx bx-x"></i>
+            </button>
+
+          </td>
+        </tr>
+
+        <!-- empty -->
+        <tr *ngIf="requests.length === 0">
+          <td colspan="5" class="text-center py-5 text-muted">
+            <i class="bx bx-folder-open display-4 mb-3 d-block opacity-25"></i>
+            Aucune demande trouvée.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -21,12 +21,6 @@ public class UserServiceImpl implements IUserService {
     private final IUserMapper userMapper;
     private final IRoleRepository roleRepository;
 
-     @Override
-    public List<UserResponse> findAll() {
-        return userRepository.findAll().stream()
-                .map(userMapper::toResponse)
-                .collect(Collectors.toList());
-    }
 
      @Override
     public UserResponse findById(Long id) {
@@ -42,17 +36,20 @@ public class UserServiceImpl implements IUserService {
         user.setUserCancel(1);
         return userMapper.toResponse(userRepository.save(user));
     }
-
-     @Override
-    public UserResponse changeRole(Long userId, Long roleId){
-        Users user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        Roles role = roleRepository.findById(roleId)
-                .orElseThrow(() -> new RuntimeException("Role not found"));
-        user.setRole(role);
-        return userMapper.toResponse(userRepository.save(user));
+    @Override
+    public List<UserResponse> findByRole(String role) {
+        return userRepository.findUsersByRole(role)
+                .stream()
+                .map(userMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
+    @Override
+    public List<UserResponse> findAll() {
+        return userRepository.findAll().stream()
+                .map(userMapper::toResponse)
+                .collect(Collectors.toList());
+    }
      @Override
     public void delete(Long id) {
         userRepository.deleteById(id);

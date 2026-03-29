@@ -15,21 +15,23 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
-
-
+ import { MerchantLayoutComponent } from 'src/app/widgets/merchant-layout/merchant-layout.component';
+ import { RouterModule } from '@angular/router';
 @NgModule({
   declarations: [
     AppComponent,
     NavbarComponent,
     FooterComponent,
     HomeComponent,
-    LayoutComponent
-  ],
+    LayoutComponent,
+    MerchantLayoutComponent
+   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
     ReactiveFormsModule,
+    RouterModule,
     FormsModule,
     AuthModule,
     ToastrModule.forRoot({

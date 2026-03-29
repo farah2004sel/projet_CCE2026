@@ -37,13 +37,18 @@ public class UsersController {
     public UserResponse archive(@PathVariable Long id){
         return userService.archive(id);
     }
-    @PutMapping("/{userId}/role/{roleId}")
-    public UserResponse changeRole(
-            @PathVariable Long userId,
-            @PathVariable Long roleId) {
 
-        return userService.changeRole(userId, roleId);
+    @GetMapping("/commercants")
+    public List<UserResponse> getAllCommercants() {
+        return userService.findByRole("COMMERCANT");
     }
 
-
+    @GetMapping("/agents")
+    public List<UserResponse> getAllAgents() {
+        return userService.findByRole("AGENT ADMINISTRATIF");
+    }
+    @GetMapping("/role")
+    public List<UserResponse> getUsersByRole(@RequestParam String role) {
+        return userService.findByRole(role);
+    }
 }

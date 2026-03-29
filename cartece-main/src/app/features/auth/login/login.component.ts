@@ -81,7 +81,7 @@ export class LoginComponent implements OnInit {
         this.loading = false;
 
          if (profile) {
-          this.router.navigate(['/accueil/commercant']);
+          this.router.navigate(['/commercant']);
         }
       },
       error: (err) => {

@@ -2,17 +2,12 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes, ExtraOptions } from '@angular/router';
 import { HomeComponent } from './widgets/home/home.component';
  import { LayoutComponent } from './widgets/layout/layout.component';
-
+import { MerchantLayoutComponent } from './widgets/merchant-layout/merchant-layout.component';
 const routes: Routes = [
   {
     path: 'accueil', component: HomeComponent, children: [
       { path: '', component: LayoutComponent },
-      {
-        path: 'commercant',
-        loadChildren: () =>
-          import('./features/merchant/merchant.module').then(m => m.MerchantModule)
-      },
-     
+    
       {
       path: 'profile',
       loadChildren: () =>
@@ -21,6 +16,20 @@ const routes: Routes = [
     
     ]
   },
+
+  {
+    path: 'commercant',
+    component: MerchantLayoutComponent, 
+    children: [
+      {
+        path: '', 
+        loadChildren: () =>
+          import('./features/merchant/merchant.module')
+            .then(m => m.MerchantModule)
+      }
+    ]
+  },
+
  {
         path: 'admin',
         loadChildren: () =>

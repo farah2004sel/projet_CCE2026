@@ -7,14 +7,22 @@ import { SearchService } from 'src/app/core/services/recherche.service';
   styleUrls: ['./conteneuradmin.component.css']
 })
 export class ConteneuradminComponent {
+
   isSidebarOpen = true;
   globalSearchTerm = '';
+  openMenu: string | null = null;
+
   constructor(private RechercheService: SearchService) {}
 
-  toggleSidebar(): void {
+   toggleSidebar(): void {
     this.isSidebarOpen = !this.isSidebarOpen;
-}
-onSearchChange(): void {
-  this.RechercheService.updateSearch(this.globalSearchTerm);
-}
+  }
+
+   toggleMenu(menu: string): void {
+    this.openMenu = this.openMenu === menu ? null : menu;
+  }
+
+  onSearchChange(): void {
+    this.RechercheService.updateSearch(this.globalSearchTerm);
+  }
 }

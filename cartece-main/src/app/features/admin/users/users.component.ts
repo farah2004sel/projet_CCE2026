@@ -23,46 +23,21 @@ export class UsersComponent implements OnInit {
    private handleError(err: any, customMsg?: string) {
     console.error(err);
 
-    let message = customMsg || 'Une erreur est survenue';
-
+    let message = customMsg || 'Une erreur inattendue s’est produite';
     if (err?.error) {
-
-      if (typeof err.error === 'string') {
-        message = err.error;
-      }
-
-      else if (err.error.message) {
-        message = err.error.message;
-      }
-
-      else if (err.error.detail) {
-        message = err.error.detail;
-      }
-
+      if (typeof err.error === 'string') message = err.error;
+      else if (err.error.message) message = err.error.message;
+      else if (err.error.detail) message = err.error.detail;
       else if (err.error.errors) {
         const errors = Object.values(err.error.errors).flat();
         message = errors.join(' | ');
       }
-    }
-
-    else if (err?.status === 0) {
-      message = 'Serveur inaccessible ❌';
-    }
-    else if (err?.status === 400) {
-      message = 'Données invalides ❗';
-    }
-    else if (err?.status === 401) {
-      message = 'Session expirée 🔐';
-    }
-    else if (err?.status === 403) {
-      message = 'Accès refusé 🔒';
-    }
-    else if (err?.status === 404) {
-      message = 'Utilisateur introuvable ❓';
-    }
-    else if (err?.status === 500) {
-      message = 'Erreur serveur ⚠️';
-    }
+    } else if (err?.status === 0) message = 'Serveur indisponible ❌';
+    else if (err?.status === 400) message = 'Données invalides ❗';
+    else if (err?.status === 401) message = 'Session expirée 🔐';
+    else if (err?.status === 403) message = 'Accès refusé 🔒';
+    else if (err?.status === 404) message = 'Utilisateur introuvable ❓';
+    else if (err?.status === 500) message = 'Erreur serveur ⚠️';
 
     this.toastr.error(message, 'Erreur', {
       positionClass: 'toast-top-center',
@@ -74,10 +49,13 @@ export class UsersComponent implements OnInit {
 
    loadUsers(): void {
     this.loading = true;
-
+  
     this.userService.findAll().subscribe({
       next: (res: any) => {
-        this.users = res;
+         this.users = res.filter((u: any) => 
+          u.role?.roleName === 'ADMIN' || u.role?.roleName === 'agent administratif'
+        );
+  
         this.loading = false;
       },
       error: (err) => {
@@ -88,27 +66,36 @@ export class UsersComponent implements OnInit {
   }
 
    deleteUser(id: number): void {
-    if (!confirm('Supprimer cet utilisateur ?')) return;
+    if (!confirm('Voulez-vous supprimer cet utilisateur')) return;
 
     this.userService.delete(id).subscribe({
       next: () => {
-        this.toastr.success('Utilisateur supprimé 🗑️');
+        this.toastr.success('Utilisateur supprimé 🗑️', '', {
+          positionClass: 'toast-top-center',
+          timeOut: 4000,
+          progressBar: true,
+          closeButton: true
+        });
         this.loadUsers();
       },
       error: (err) => this.handleError(err, 'Erreur lors de la suppression')
     });
   }
 
-   changeRole(userId: number, event: any) {
-    const roleId = +event.target.value;
+   deactivate(id: number): void {
+    if (!confirm('Voulez-vous désactiver ce compte ?')) return;
 
-    this.userService.changeRole(userId, roleId).subscribe({
+    this.userService.deactivate(id).subscribe({
       next: () => {
-        this.toastr.success('Rôle mis à jour ✅');
+        this.toastr.success('Compte désactivé ⏸', '', {
+          positionClass: 'toast-top-center',
+          timeOut: 4000,
+          progressBar: true,
+          closeButton: true
+        });
         this.loadUsers();
       },
-      error: (err) =>
-        this.handleError(err, 'Erreur lors du changement de rôle')
+      error: (err: any) => this.handleError(err, 'Erreur lors de la désactivation')
     });
   }
 }

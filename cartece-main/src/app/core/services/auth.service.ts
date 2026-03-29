@@ -96,12 +96,12 @@ resendCode(email: string): Observable<any> {
     return this.http.get<Nationalite[]>(`${environment.apiUrl}/nationalites`);
   }
 
- /* get token from cookies */
+ // get token from cookies 
  getToken() :any{
   if(this.cookieService.get('token'))
    return this.cookieService.get('token')
 }
- /* clear cookies */
+ //clear cookies 
  clearCookies() {
   this.cookieService.deleteAll('/');
   var cookies = document.cookie.split(';');

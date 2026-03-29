@@ -6,19 +6,19 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
 import { RequestListComponent } from './request-list/request-list.component';
 import { EditProfileComponent } from '../profile/edit-profile/edit-profile.component';
-
 const routes: Routes = [
-  { path: '', component: DashboardComponent },
+  { path: 'dashboard', component: DashboardComponent },
   { path: 'new-request', component: NewRequestComponent },
   { path: 'request-list', component: RequestListComponent },
-
+  {path: 'new-request/:id', component: NewRequestComponent},
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
 ];
 @NgModule({
   declarations: [
     DashboardComponent,
     NewRequestComponent,
-    RequestListComponent
+    RequestListComponent,
+      
   ],
   imports: [
     CommonModule,

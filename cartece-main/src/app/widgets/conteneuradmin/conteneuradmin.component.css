@@ -865,3 +865,59 @@ tr:hover .avatar-table {
     display: none; /* cache le titre sur mobile si nécessaire */
   }
 }
+.submenu {
+  list-style: none;
+  padding-left: 20px;
+}
+
+.nav-link.sub {
+  font-size: 13px;
+  opacity: 0.8;
+  padding: 5px 0;
+  display: block;
+}
+
+.nav-link.sub:hover {
+  color: #ff4d29;
+}
+
+/* LEFT HEADER: toggle + title + search */
+.left-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Dashboard title */
+.left-header h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Recherche après le titre */
+.left-header .search-bar {
+  width: 250px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 30px;
+  padding: 0.4rem 1rem;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.left-header .search-bar:focus-within {
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.2);
+  transform: scale(1.02);
+}
+
+.left-header .search-bar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+}
+
+

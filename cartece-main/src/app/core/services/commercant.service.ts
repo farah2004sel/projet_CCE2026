@@ -35,6 +35,13 @@ export class CommercantService extends CrudService<any, number> {
     );
   }
 
+  deactivate(id: number): Observable<any> {
+    return this._http.patch(
+      `${environment.apiUrl}${this.resourceEndpoint}/${id}/deactivate`,
+      {},
+      this.getHeaders()
+    );
+  }
    protected override getHeaders() {
     const token = localStorage.getItem('token');
     console.log("TOKEN SENT =", token); 
