@@ -34,10 +34,15 @@ export class CommercantService extends CrudService<any, number> {
       this.getHeaders()
     );
   }
-
+  getAllWithDemandes() {
+    return this._http.get<any[]>(
+      `${environment.apiUrl}/v1/commercants/with-demandes`,
+      this.getHeaders()
+    );
+  }
   deactivate(id: number): Observable<any> {
     return this._http.patch(
-      `${environment.apiUrl}${this.resourceEndpoint}/${id}/deactivate`,
+      `${environment.apiUrl}/v1/commercants/${id}/deactivate`,
       {},
       this.getHeaders()
     );

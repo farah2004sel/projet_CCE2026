@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UserService } from 'src/app/core/services/user.service';
+import { CommercantService } from 'src/app/core/services/commercant.service';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -13,7 +13,7 @@ export class CommercantsComponent implements OnInit {
   loading: boolean = false;
 
   constructor(
-    private userService: UserService,
+    private commercantService: CommercantService,
     private toastr: ToastrService
   ) {}
 
@@ -42,13 +42,14 @@ export class CommercantsComponent implements OnInit {
   }
   loadCommercants() {
     this.loading = true;
-  
-    this.userService.getCommercants().subscribe({
+    
+    this.commercantService.getAllWithDemandes().subscribe({
       next: (res: any[]) => {
-         this.commercants = res.filter((c: any) =>
-          c.role?.roleName?.toLowerCase() === 'commercant'
-      );
-  
+        // تصحيح الحقل status لكل commerçant
+        this.commercants = res.map(c => ({
+          ...c,
+          status: (c.status || '').toUpperCase() // force uppercase
+        }));
         this.filteredCommercants = [...this.commercants];
         this.loading = false;
       },
@@ -58,7 +59,6 @@ export class CommercantsComponent implements OnInit {
       }
     });
   }
-
   applyFilter(term: string) {
     if (!term) {
       this.filteredCommercants = [...this.commercants];
@@ -77,20 +77,25 @@ export class CommercantsComponent implements OnInit {
 
   deactivate(id: number) {
     if (!confirm('Voulez-vous désactiver ce compte ?')) return;
-
-    this.userService.deactivate(id).subscribe({
-      next: () => {
+  
+    this.commercantService.deactivate(id).subscribe({
+      next: (res) => {
         this.toastr.success('Compte désactivé ⏸', '', this.toastConfig);
-        this.loadCommercants();
+  
+        // تحديث status مباشرة
+        const index = this.filteredCommercants.findIndex(c => c.id === id);
+        if (index !== -1) {
+          this.filteredCommercants[index].status = 'INACTIVE';
+          this.commercants[index].status = 'INACTIVE';
+        }
       },
-      error: (err: any) => this.handleError(err, 'Erreur lors de la désactivation')
+      error: (err) => this.handleError(err, 'Erreur lors de la désactivation')
     });
   }
-
   delete(id: number) {
     if (!confirm('Voulez-vous supprimer ce commerçant ?')) return;
 
-    this.userService.delete(id).subscribe({
+    this.commercantService.delete(id).subscribe({
       next: () => {
         this.toastr.success('Commerçant supprimé 🗑️', '', this.toastConfig);
         this.loadCommercants();

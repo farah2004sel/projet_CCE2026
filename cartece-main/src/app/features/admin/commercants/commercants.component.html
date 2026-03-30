@@ -23,29 +23,28 @@
 
   <tbody>
     <tr *ngFor="let c of filteredCommercants">
-      <td>{{ c.nom || '-' }}</td>
-      <td>{{ c.nationalite || '-' }}</td>
-      <td>{{ c.region || '-' }}</td>
+
+      <td>{{ c.societe || '-' }}</td>
+      <td>{{ c.repNationality || '-' }}</td>
+      <td>{{ c.repName || '-' }}</td>
       <td>{{ c.activite || '-' }}</td>
-      <td>{{ c.matriculeFiscale || '-' }}</td>
+      <td>-</td>
       <td>{{ c.telephone || '-' }}</td>
-      <td>{{ c.dateResidence | date:'dd/MM/yyyy' }}</td>
+      <td>{{ c.residenceDate || '-' }}</td>
 
       <td>
         <span class="badge bg-success"
               *ngIf="c.status === 'ACTIVE'">Actif</span>
-        <span class="badge bg-warning text-dark"
-              *ngIf="c.status === 'PENDING'">En attente</span>
         <span class="badge bg-danger"
               *ngIf="c.status === 'INACTIVE'">Inactif</span>
       </td>
 
       <td>
         <button class="btn btn-secondary btn-sm me-2"
-                (click)="deactivate(c.id)"
-                [disabled]="c.status !== 'ACTIVE'">
-          ⏸ Désactiver
-        </button>
+        (click)="deactivate(c.id)"
+        [disabled]="c.status === 'INACTIVE'">
+  ⏸ Désactiver
+</button>
 
         <button class="btn btn-danger btn-sm"
                 (click)="delete(c.id)">
