@@ -285,4 +285,18 @@
             <column name="telephone" type="VARCHAR(255)"/>
         </addColumn>
     </changeSet>
+    <changeSet author="ASUS (generated)" id="1775182123258-1">
+        <addColumn tableName="demande">
+            <column name="comite_avis" type="VARCHAR(1000)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="ASUS (generated)" id="1775182123258-2">
+        <dropUniqueConstraint constraintName="uc_adminadmin_email_col" tableName="admin"/>
+    </changeSet>
+    <changeSet author="ASUS (generated)" id="1775182123258-3">
+        <dropUniqueConstraint constraintName="uc_adminadmin_name_col" tableName="admin"/>
+    </changeSet>
+    <changeSet author="ASUS (generated)" id="1775182123258-4">
+        <dropTable tableName="admin"/>
+    </changeSet>
 </databaseChangeLog>

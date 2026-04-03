@@ -15,5 +15,6 @@ public record DemandeResponse(
         String adresseSiege,
         String adresseActivite,
         String telephone,
-        String responsableLegal
+        String responsableLegal,
+        String comiteAvis
 ) implements Serializable { }

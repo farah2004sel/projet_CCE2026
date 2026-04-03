@@ -51,6 +51,8 @@ public class Demande implements Serializable {
 
     @Column(name = "telephone")
     private String telephone;
+    @Column(name = "comite_avis", length = 1000)
+    private String comiteAvis;
 
     @Column(name = "responsable_legal")
     private String responsableLegal;

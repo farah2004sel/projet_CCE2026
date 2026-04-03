@@ -12,4 +12,8 @@ public interface IDemandeService {
     void deleteById(Long id);
     void cancelRequest(Long id);
     Demande updateDemande(Long id, Map<String, Object> updates);
+    Demande validateRequest(Long id);
+    Demande rejectRequest(Long id, String reason);
+    Demande findByDocument(String documentName);
+
 }

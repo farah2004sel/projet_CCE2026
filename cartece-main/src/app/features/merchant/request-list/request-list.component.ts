@@ -44,7 +44,7 @@ export class RequestListComponent implements OnInit {
   }
 
    viewDetails(req: Request) {
-    this.router.navigate(['/commercant/new-request', req.id], {
+    this.router.navigate(['/commercant/dossier-detail', req.id], {
       queryParams: { mode: 'view' } 
     });
   }

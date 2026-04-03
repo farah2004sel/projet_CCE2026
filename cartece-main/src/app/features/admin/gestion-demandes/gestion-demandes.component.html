@@ -1,1 +1,111 @@
-<p>gestion-demandes works!</p>
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+  <div class="card-header bg-white border-0 py-4 px-4">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2 class="fw-bold text-primary mb-0">
+          <i class="bx bx-list-ul me-2"></i>Gestion des Demandes
+        </h2>
+      </div>
+      <div class="col-md-6 d-flex justify-content-md-end mt-3 mt-md-0">
+        <div class="input-group w-auto shadow-sm">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bx bx-filter-alt text-muted"></i>
+          </span>
+          <select class="form-select border-start-0 ps-0"
+                  style="min-width: 180px;"
+                  [(ngModel)]="selectedStatus"
+                  (change)="filterRequests()">
+            <option value="">Tous les statuts</option>
+            <option value="En attente">En attente</option>
+            <option value="Traitement">Traitement</option>
+            <option value="Validé">Validé</option>
+            <option value="Refusé">Refusé</option>
+            <option value="Annulée">Annulée</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body p-4">
+    <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center border-0 shadow-sm mb-4 animate__animated animate__fadeIn">
+      <i class="bx bx-error-circle fs-4 me-2"></i>
+      <div>{{ errorMessage }}</div>
+      <button type="button" class="btn-close ms-auto" (click)="errorMessage=''"></button>
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center border-0 shadow-sm mb-4 animate__animated animate__fadeIn">
+      <i class="bx bx-check-shield fs-4 me-2"></i>
+      <div>{{ successMessage }}</div>
+      <button type="button" class="btn-close ms-auto" (click)="successMessage=''"></button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr class="text-secondary small text-uppercase fw-bold">
+            <th class="ps-3">Référence</th>
+            <th>responsable-Legal</th> <th>Type</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th class="text-end pe-3">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="filteredRequests.length === 0">
+            <td colspan="6" class="text-center py-5 text-muted">
+              <i class="bx bx-search-alt fs-1 d-block mb-2"></i>
+              Aucune demande trouvée.
+            </td>
+          </tr>
+
+          <tr *ngFor="let req of filteredRequests" class="animate__animated animate__fadeIn">
+            <td class="ps-3"><code class="text-primary fw-bold">{{ req.reference }}</code></td>
+            
+            <td>
+              <span class="fw-medium text-dark">
+                {{ req.responsableLegal ? req.responsableLegal: 'Nom non renseigné' }}
+              </span>
+            </td>
+
+            <td>{{ req.type }}</td>
+            <td class="text-muted small">{{ req.dateAdded | date:'dd MMM yyyy' }}</td>
+            <td>
+              <span class="badge rounded-pill px-3 py-2 fw-medium shadow-sm"
+                [ngClass]="{
+                  'bg-warning text-dark': req.status === 'En attente',
+                  'bg-info text-white': req.status === 'Traitement',
+                  'bg-success': req.status === 'Validé',
+                  'bg-danger': req.status === 'Refusé',
+                  'bg-secondary': req.status === 'Annulée'
+                }">
+                {{ req.status }}
+              </span>
+            </td>
+            <td class="text-end pe-3">
+              <div class="btn-group shadow-sm">
+                <button class="btn btn-sm btn-white border" title="Voir détails" (click)="viewRequest(req)">
+                  <i class="bx bx-show text-primary fs-5"></i>
+                </button>
+                <button class="btn btn-sm btn-white border" title="Avis comité" (click)="comiteAvis(req)">
+                  <i class="bx bx-comment-detail text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-sm btn-white border" title="Approuver"
+                        [disabled]="req.status !== 'En attente'"
+                        (click)="approve(req)">
+                  <i class="bx bx-check-circle text-success fs-5"></i>
+                </button>
+                <button class="btn btn-sm btn-white border" title="Refuser"
+                        [disabled]="req.status !== 'En attente'"
+                        (click)="reject(req)">
+                  <i class="bx bx-x-circle text-danger fs-5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

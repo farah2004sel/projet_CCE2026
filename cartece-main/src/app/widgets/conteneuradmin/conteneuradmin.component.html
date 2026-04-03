@@ -23,28 +23,13 @@
             <span>Tableau de bord</span>
           </a>
         </li>
-
-        <!-- Gestion Cartes -->
         <li class="nav-item">
-          <a class="nav-link" (click)="toggleMenu('cartes')">
-            <i class='bx bx-credit-card'></i>
-            <span>Gestion des cartes</span>
-            <i class='bx bx-chevron-down ms-auto'></i>
+          <a routerLink="/admin/demandes" class="nav-link">
+            <i class='bx bx-building-house'></i>
+            <span>Gestion Demandes</span>
           </a>
-
-          <ul *ngIf="openMenu === 'cartes'" class="submenu">
-            <li>
-              <a routerLink="/admin/nouvelle-demande" class="nav-link sub">
-                Nouvelle demande
-              </a>
-            </li>
-            <li>
-              <a routerLink="/admin/anciennes-cartes" class="nav-link sub">
-                Anciennes Demandes
-              </a>
-            </li>
-          </ul>
         </li>
+        
 
         <!-- Utilisateurs -->
         <li class="nav-item">

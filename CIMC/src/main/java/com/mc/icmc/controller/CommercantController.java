@@ -171,12 +171,10 @@ public class CommercantController {
             return ResponseEntity.notFound().build();
         }
 
-        // تغيير الحالة
-        c.setStatus("INACTIVE");
+         c.setStatus("INACTIVE");
         Commercant saved = commercantService.save(c);
 
-        // تحويل يدوي لـ CommercantResponse
-        CommercantResponse response = new CommercantResponse(
+         CommercantResponse response = new CommercantResponse(
                 saved.getId(),
                 saved.getSociete(),
                 saved.getTypePersonne(),

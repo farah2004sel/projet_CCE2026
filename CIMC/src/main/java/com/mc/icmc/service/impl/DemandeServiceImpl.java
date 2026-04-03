@@ -56,7 +56,29 @@ public class DemandeServiceImpl implements IDemandeService {
         demande.setStatus("Annulée");
         demandeRepository.save(demande);
     }
+    @Override
+    public Demande validateRequest(Long id) {
+        Demande demande = findById(id);
+        if (!"En attente".equalsIgnoreCase(demande.getStatus())) {
+            throw new RuntimeException("Impossible de valider cette demande");
+        }
+        demande.setStatus("Validé");
+        return demandeRepository.save(demande);
+    }
 
+    @Override
+    public Demande findByDocument(String filename) {
+        return demandeRepository.findByDocument(filename).orElse(null);
+    }
+    @Override
+    public Demande rejectRequest(Long id, String reason) {
+        Demande demande = findById(id);
+        if (!"En attente".equalsIgnoreCase(demande.getStatus())) {
+            throw new RuntimeException("Impossible de refuser cette demande");
+        }
+        demande.setStatus("Refusé");
+         return demandeRepository.save(demande);
+    }
      @Override
     public Demande updateDemande(Long id, Map<String, Object> updates) {
         Demande existing = demandeRepository.findById(id)
@@ -79,6 +101,8 @@ public class DemandeServiceImpl implements IDemandeService {
                  }
             }
         });
+
+
 
         return demandeRepository.save(existing);
     }

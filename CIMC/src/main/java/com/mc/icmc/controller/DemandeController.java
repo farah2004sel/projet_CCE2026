@@ -1,7 +1,7 @@
 package com.mc.icmc.controller;
-
 import com.mc.icmc.domain.Demande;
-import com.mc.icmc.domain.Users;
+
+ import com.mc.icmc.domain.Users;
 import com.mc.icmc.repository.IUserRepository;
 import com.mc.icmc.service.IDemandeService;
 import org.springframework.http.ResponseEntity;
@@ -13,8 +13,12 @@ import java.util.Map;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.nio.file.*;
+import org.springframework.http.MediaType;
 import java.util.UUID;
 import java.util.ArrayList;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpHeaders;
 import com.mc.icmc.dto.response.DemandeResponse;
 import java.util.stream.Collectors;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -198,7 +202,62 @@ public class DemandeController {
                 d.getAdresseSiege(),
                 d.getAdresseActivite(),
                 d.getTelephone(),
-                d.getResponsableLegal()
+                d.getResponsableLegal(),
+                d.getComiteAvis()
         );
+    }
+    @PutMapping("/admin/{id}/status")
+    public ResponseEntity<DemandeResponse> validateRequest(@PathVariable Long id, @RequestBody Map<String,String> body) {
+        String status = body.get("status");
+        Demande d;
+        if ("Validé".equals(status)) {
+            d = demandeService.validateRequest(id);
+        } else if ("Refusé".equals(status)) {
+            String reason = body.get("reason");
+            d = demandeService.rejectRequest(id, reason);
+        } else {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(mapToResponse(d));
+    }
+    @GetMapping("/admin")
+    public List<DemandeResponse> getAllAdminRequests() {
+        return demandeService.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+    @PutMapping("/{id}/comite-avis")
+    public ResponseEntity<?> saveComiteAvis(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> body) {
+
+        Demande d = demandeService.findById(id);
+        d.setComiteAvis(body.get("avis"));
+        demandeService.save(d);
+
+        return ResponseEntity.ok().build();
+    }
+    // Dans DemandeController.java
+    @GetMapping("/demandes/{filename:.+}")
+    public ResponseEntity<Resource> getDocument(@PathVariable String filename, Authentication authentication) {
+        // ... ton code de vérification ...
+
+        try {
+            Path filePath = Paths.get("uploads/demandes").resolve(filename).normalize();
+            Resource resource = new UrlResource(filePath.toUri());
+
+            if (resource.exists() || resource.isReadable()) {
+                return ResponseEntity.ok()
+                        // "inline" permet l'affichage dans le navigateur au lieu de forcer le téléchargement
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + filename + "\"")
+                        .contentType(MediaType.APPLICATION_PDF)
+                        .body(resource);
+            } else {
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }

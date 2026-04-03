@@ -1,0 +1,107 @@
+<div class="container py-4">
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Chargement des données...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show shadow-sm">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage=''"></button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show shadow-sm">
+    <i class="bi bi-check-circle-fill me-2"></i> {{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage=''"></button>
+  </div>
+
+  <div *ngIf="!loading && demande">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-dark m-0">Détails de la demande</h2>
+      <span class="badge rounded-pill px-4 py-2 fs-6"
+        [ngClass]="{
+          'bg-warning text-dark': demande.status === 'En attente',
+          'bg-primary': demande.status === 'Traitement',
+          'bg-success': demande.status === 'Validé',
+          'bg-danger': demande.status === 'Refusé'
+        }">
+        {{ demande.status }}
+      </span>
+    </div>
+
+    <div class="card shadow border-0 rounded-4 p-4 mb-4">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label class="text-muted small text-uppercase fw-bold">Référence</label>
+          <p class="fs-5 fw-semibold">{{ demande.reference }}</p>
+        </div>
+        <div class="col-md-6">
+          <label class="text-muted small text-uppercase fw-bold">Type / Catégorie</label>
+          <p class="fs-5">{{ demande.type }} <span *ngIf="demande.cardType">({{ demande.cardType }})</span></p>
+        </div>
+        <div class="col-md-6">
+          <label class="text-muted small text-uppercase fw-bold">Responsable Légal</label>
+          <p class="fs-5">{{ demande.responsableLegal }}</p>
+        </div>
+        <div class="col-md-6">
+          <label class="text-muted small text-uppercase fw-bold">Contact</label>
+          <p class="fs-5">{{ demande.telephone }}</p>
+        </div>
+        <div class="col-md-12">
+          <label class="text-muted small text-uppercase fw-bold">Activité & Siège</label>
+          <p class="fs-5 mb-1">{{ demande.activite }}</p>
+          <p class="text-secondary small"><i class="bi bi-geo-alt"></i> {{ demande.adresseSiege }}</p>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-pdf me-2"></i>Documents justificatifs</h5>
+      <div *ngIf="demande.documentPaths; else noDocs" class="d-flex flex-wrap gap-2">
+        <div *ngFor="let file of demande.documentPaths.split(';')">
+          <div *ngIf="file.trim()" class="btn-group shadow-sm">
+            <button class="btn btn-outline-primary" (click)="viewPDF(file.trim())">
+              <i class="bi bi-eye"></i> Voir le PDF
+            </button>
+            <button class="btn btn-primary" (click)="downloadPDF(file.trim())">
+              <i class="bi bi-download"></i>
+            </button>
+          </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #noDocs>
+        <div class="alert alert-light border text-center">Aucun document joint à cette demande.</div>
+      </ng-template>
+    </div>
+
+    <div class="card shadow border-0 rounded-4 p-4 bg-light">
+      <h5 class="fw-bold mb-3">Expertise & Avis du Comité</h5>
+      <textarea class="form-control border-0 shadow-sm mb-3" 
+                rows="4" 
+                [(ngModel)]="comiteNote" 
+                placeholder="Saisissez vos observations ici...">
+      </textarea>
+    
+      <div class="d-flex flex-wrap gap-3">
+        <button class="btn btn-dark px-4 py-2" 
+                [disabled]="isProcessing" 
+                (click)="saveComiteAvis()">
+          <span *ngIf="isProcessing" class="spinner-border spinner-border-sm me-2"></span>
+          Enregistrer l'avis
+        </button>
+
+        <button class="btn btn-success px-4 py-2"
+                [disabled]="demande.status === 'Validé' || isProcessing"
+                (click)="approve(demande)">
+          Valider définitivement
+        </button>
+
+        <button class="btn btn-danger px-4 py-2"
+                [disabled]="demande.status === 'Refusé' || isProcessing"
+                (click)="reject(demande)">
+          Refuser la demande
+        </button>
+      </div>
+    </div>
+ 

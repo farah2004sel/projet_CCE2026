@@ -26,18 +26,30 @@
       <div *ngIf="profileForm.value.typePersonne === 'physique'" class="mb-3">
         <label class="form-label">Nom complet</label>
         <input type="text" formControlName="repName" class="form-control" placeholder="Nom complet">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('repName')?.touched && profileForm.get('repName')?.invalid">
+          Le nom complet est obligatoire
+        </div>
       </div>
 
       <!-- PERSONNE MORALE -->
       <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
         <label class="form-label">Nom de l'entreprise</label>
         <input type="text" formControlName="societe" class="form-control" placeholder="Nom de l'entreprise">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('societe')?.touched && profileForm.get('societe')?.invalid">
+          Le nom de l'entreprise est obligatoire
+        </div>
       </div>
 
       <!-- Forme juridique -->
       <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
         <label class="form-label">Forme juridique</label>
         <input type="text" formControlName="legalForm" class="form-control" placeholder="SARL, SA...">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('legalForm')?.touched && profileForm.get('legalForm')?.invalid">
+          La forme juridique est obligatoire
+        </div>
       </div>
 
       <!-- Nationalité -->
@@ -52,36 +64,111 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
+
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('nationaliteId')?.touched && profileForm.get('nationaliteId')?.invalid">
+          La nationalité est obligatoire
+        </div>
       </div>
 
       <!-- Nationalité représentant -->
       <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
         <label class="form-label">Nationalité du représentant</label>
         <input type="text" formControlName="repNationality" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('repNationality')?.touched && profileForm.get('repNationality')?.invalid">
+          La nationalité du représentant est obligatoire
+        </div>
       </div>
 
       <!-- Date naissance -->
       <div class="mb-3">
         <label class="form-label">Date de naissance / de création</label>
         <input type="date" formControlName="birthDate" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('birthDate')?.touched && profileForm.get('birthDate')?.invalid">
+          La date est obligatoire
+        </div>
       </div>
 
       <!-- Lieu naissance -->
       <div class="mb-3">
         <label class="form-label">Lieu de naissance / de création</label>
         <input type="text" formControlName="birthPlace" class="form-control" placeholder="Ville, Pays">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('birthPlace')?.touched && profileForm.get('birthPlace')?.invalid">
+          Le lieu est obligatoire
+        </div>
       </div>
 
       <!-- Date résidence -->
       <div class="mb-3">
         <label class="form-label">Date de résidence</label>
         <input type="date" formControlName="residenceDate" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('residenceDate')?.touched && profileForm.get('residenceDate')?.invalid">
+          La date de résidence est obligatoire
+        </div>
       </div>
 
       <!-- Adresse -->
       <div class="mb-3">
         <label class="form-label">Adresse</label>
         <textarea formControlName="address" class="form-control" rows="3"></textarea>
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('address')?.touched && profileForm.get('address')?.invalid">
+          L'adresse est obligatoire
+        </div>
+      </div>
+
+      <!-- Documents PDF -->
+      <div class="mb-4 border-top pt-4">
+        <h6 class="fw-bold mb-3">
+          Documents requis <small class="text-muted fw-normal">(PDF uniquement)</small>
+        </h6>
+
+        <div *ngIf="profileForm.value.typePersonne === 'physique'">
+          <div class="mb-3">
+            <label class="form-label small">Copie du passeport</label>
+            <input type="file" class="form-control form-control-sm" accept="application/pdf"
+                   (change)="onFileSelected($event, 'passeport')">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Carte de séjour (si résident)</label>
+            <input type="file" class="form-control form-control-sm" accept="application/pdf"
+                   (change)="onFileSelected($event, 'carteSejour')">
+          </div>
+        </div>
+
+        <div *ngIf="profileForm.value.typePersonne === 'morale'">
+          <div class="mb-3">
+            <label class="form-label small">Passeport du représentant légal</label>
+            <input type="file" class="form-control form-control-sm" accept="application/pdf"
+                   (change)="onFileSelected($event, 'passeport')">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Passeports des associés</label>
+            <input type="file" class="form-control form-control-sm" accept="application/pdf"
+                   (change)="onFileSelected($event, 'passeportsAssocies')">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Carte de séjour du représentant (si résident)</label>
+            <input type="file" class="form-control form-control-sm" accept="application/pdf"
+                   (change)="onFileSelected($event, 'carteSejour')">
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents existants -->
+      <div class="mb-4" *ngIf="existingDocuments.length > 0">
+        <h6 class="fw-bold mb-2 text-muted small">
+          <i class='bx bx-paperclip me-1'></i>Documents déjà enregistrés
+        </h6>
+        <div *ngFor="let doc of existingDocuments"
+             class="d-flex align-items-center gap-2 bg-light rounded px-3 py-2 mb-2">
+          <i class='bx bxs-file-pdf text-danger'></i>
+          <span class="small">{{ getFileName(doc) }}</span>
+        </div>
       </div>
 
       <!-- Submit -->

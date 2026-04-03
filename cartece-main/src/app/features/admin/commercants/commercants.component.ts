@@ -45,10 +45,9 @@ export class CommercantsComponent implements OnInit {
     
     this.commercantService.getAllWithDemandes().subscribe({
       next: (res: any[]) => {
-        // تصحيح الحقل status لكل commerçant
-        this.commercants = res.map(c => ({
+         this.commercants = res.map(c => ({
           ...c,
-          status: (c.status || '').toUpperCase() // force uppercase
+          status: (c.status || '').toUpperCase() 
         }));
         this.filteredCommercants = [...this.commercants];
         this.loading = false;
@@ -82,8 +81,7 @@ export class CommercantsComponent implements OnInit {
       next: (res) => {
         this.toastr.success('Compte désactivé ⏸', '', this.toastConfig);
   
-        // تحديث status مباشرة
-        const index = this.filteredCommercants.findIndex(c => c.id === id);
+         const index = this.filteredCommercants.findIndex(c => c.id === id);
         if (index !== -1) {
           this.filteredCommercants[index].status = 'INACTIVE';
           this.commercants[index].status = 'INACTIVE';

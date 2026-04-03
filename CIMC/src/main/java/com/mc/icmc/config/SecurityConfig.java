@@ -35,7 +35,8 @@ public class SecurityConfig {
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setExposedHeaders(List.of("Authorization"));
         config.setAllowCredentials(true);
-
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
+        config.setExposedHeaders(List.of("Authorization", "Content-Type"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
@@ -63,13 +64,17 @@ public class SecurityConfig {
                                 "/api/v1/commercants/{id}/accept",
                                 "/api/v1/commercants/{id}/refuse",
                                 "/api/v1/commercants/{id}",
-                                "/api/v1/commercants"
+                                "/api/v1/commercants",
+                                "/api/v1/users/**",
+                                "/api/v1/requests/admin/**"
                         ).hasRole("ADMIN")
 
                         .requestMatchers("/api/v1/users/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/requests/demandes/**").authenticated()
 
                          .anyRequest().authenticated()
                 )
+
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

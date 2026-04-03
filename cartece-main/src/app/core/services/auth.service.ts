@@ -95,7 +95,14 @@ resendCode(email: string): Observable<any> {
    getAllNationalites(): Observable<Nationalite[]> {
     return this.http.get<Nationalite[]>(`${environment.apiUrl}/nationalites`);
   }
-
+  getProfileDocuments(userId: number): Observable<any> {
+    return this.http.get(`${this.profileUrl}/profile-documents/${userId}`);
+  }
+  uploadProfileDocuments(userId: number, formData: FormData): Observable<any> {
+    return this.http.post(`${this.profileUrl}/profile/${userId}/documents`, formData, {
+      responseType: 'text'
+    });
+  }
  // get token from cookies 
  getToken() :any{
   if(this.cookieService.get('token'))

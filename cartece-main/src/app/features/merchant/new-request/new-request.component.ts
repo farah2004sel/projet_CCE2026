@@ -53,8 +53,7 @@ export class NewRequestComponent implements OnInit {
         this.authService.getProfile(userId).subscribe(profile => {
           this.fullProfile = profile;
 
-           this.fullProfileName = profile?.societe || (profile?.userFirstName + ' ' + profile?.userLastName);
-          this.fullProfileAddress = profile?.address || '';
+          this.fullProfileName = profile?.typePersonne === 'morale' ? profile?.societe || '': profile?.repName || ''; this.fullProfileAddress = profile?.address || '';
           this.activite = profile?.activite || '';
           this.adresseSiege = profile?.adresseSiege || '';
           this.adresseActivite = profile?.adresseActivite || '';

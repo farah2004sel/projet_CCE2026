@@ -23,7 +23,12 @@ export class RequestService {
   getAllRequests(userId: number): Observable<Request[]> {
     return this.http.get<Request[]>(`${environment.apiUrl}/v1/requests/user/${userId}`, this.getAuthHeaders());
   }
-
+  getRequestById(id: number): Observable<Request> {
+    return this.http.get<Request>(
+      `${environment.apiUrl}/v1/requests/${id}`,
+      this.getAuthHeaders()
+    );
+  }
   submitRequest(userId: number, formData: FormData): Observable<any> {
     return this.http.post(`${environment.apiUrl}/v1/requests/create/${userId}`, formData, this.getAuthHeaders());
   }
@@ -50,5 +55,36 @@ export class RequestService {
 
   getOne(id: number) {
     return this.http.get(`${environment.apiUrl}/v1/requests/${id}`, this.getAuthHeaders());
+  }
+
+  // ================= Admin =================
+  getAllAdminRequests(): Observable<Request[]> {
+    return this.http.get<Request[]>(
+      `${environment.apiUrl}/v1/requests/admin`,
+      this.getAuthHeaders()
+    );
+  }
+
+  updateStatus(id: number, status: string): Observable<any> {
+    return this.http.put(
+      `${environment.apiUrl}/v1/requests/admin/${id}/status`,
+      { status },
+      this.getAuthHeaders()
+    );
+  }
+
+  rejectRequest(id: number, reason: string): Observable<any> {
+    return this.http.put(
+      `${environment.apiUrl}/v1/requests/admin/${id}/reject`,
+      { reason },
+      this.getAuthHeaders()
+    );
+  }
+  saveComiteAvis(id: number, avis: string) {
+    return this.http.put(
+      `${environment.apiUrl}/v1/requests/${id}/comite-avis`,
+      { avis },
+      this.getAuthHeaders()
+    );
   }
 }

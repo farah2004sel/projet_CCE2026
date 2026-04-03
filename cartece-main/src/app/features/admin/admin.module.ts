@@ -9,8 +9,8 @@ import { CommercantsComponent } from './commercants/commercants.component';
 import { ConteneuradminComponent } from '../../widgets/conteneuradmin/conteneuradmin.component';
 import { GestionDemandesComponent } from './gestion-demandes/gestion-demandes.component';
 import { ReferentielUniqueComponent } from './referentiel-unique/referentiel-unique.component';
-
- import { roleGuard } from 'src/app/core/guards/role.guard';
+  import { roleGuard } from 'src/app/core/guards/role.guard';
+import { DetailDemandeComponent } from './detail-demande/detail-demande.component';
 
 const routes: Routes = [
   {
@@ -24,7 +24,8 @@ const routes: Routes = [
       { path: 'users', component: UsersComponent },
       { path: 'commercants', component: CommercantsComponent },
       { path: 'demandes', component: GestionDemandesComponent },
-      { path: 'referentiel-unique', component: ReferentielUniqueComponent },
+       { path: 'referentiel-unique', component: ReferentielUniqueComponent },
+       { path: 'demandes/:id', component: DetailDemandeComponent },
       { path: '**', redirectTo: 'dashboard' }
     ]
   }
@@ -37,7 +38,9 @@ const routes: Routes = [
     CommercantsComponent,
     ConteneuradminComponent,
     GestionDemandesComponent,
-    ReferentielUniqueComponent
+    ReferentielUniqueComponent,
+    DetailDemandeComponent,
+ 
   ],
   imports: [
     CommonModule, 
