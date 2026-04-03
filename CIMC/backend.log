@@ -1,0 +1,6148 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.mc:icmc:jar:0.0.1
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-starter-data-jpa:jar -> version (?) vs ${spring-boot.version} @ line 78, column 21
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-starter-validation:jar -> version (?) vs ${spring-boot.version} @ line 83, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ----------------------------< com.mc:icmc >-----------------------------
+[INFO] Building icmc 0.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.0:run (default-cli) > test-compile @ icmc >>>
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (jacoco-initialize) @ icmc ---
+[INFO] argLine set to -javaagent:C:\\Users\\HP\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\HP\\Desktop\\commercant_et_admin\\projet_CCE2026-brancheFinal\\CIMC\\target\\jacoco.exec
+[INFO] 
+[INFO] --- properties:1.2.1:read-project-properties (default) @ icmc ---
+[INFO] Loading 0 properties from File: C:\Users\HP\Desktop\commercant_et_admin\projet_CCE2026-brancheFinal\CIMC\sonar-project.properties
+[INFO] 
+[INFO] --- build-helper:3.0.0:add-source (add-source) @ icmc ---
+[INFO] Source directory: C:\Users\HP\Desktop\commercant_et_admin\projet_CCE2026-brancheFinal\CIMC\target\generated-sources\annotations added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ icmc ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ icmc ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 97 source files with javac [debug parameters release 17] to target\classes
+[INFO] Hibernate/JPA static Metamodel Generator 6.4.4.Final
+[WARNING] Implicitly compiled files were not subject to annotation processing.
+  Use -proc:none to disable annotation processing or -implicit to specify a policy for implicit compilation.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ icmc ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ icmc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target\test-classes
+[INFO] Hibernate/JPA static Metamodel Generator 6.4.4.Final
+[WARNING] /C:/Users/HP/Desktop/commercant_et_admin/projet_CCE2026-brancheFinal/CIMC/src/test/java/com/mc/icmc/IcmcApplicationTests.java:[13,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/Users/HP/Desktop/commercant_et_admin/projet_CCE2026-brancheFinal/CIMC/src/test/java/com/mc/icmc/IcmcApplicationTests.java:[13,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/Users/HP/Desktop/commercant_et_admin/projet_CCE2026-brancheFinal/CIMC/src/test/java/com/mc/icmc/IcmcApplicationTests.java:[13,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/Users/HP/Desktop/commercant_et_admin/projet_CCE2026-brancheFinal/CIMC/src/test/java/com/mc/icmc/IcmcApplicationTests.java:[13,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[WARNING] /C:/Users/HP/Desktop/commercant_et_admin/projet_CCE2026-brancheFinal/CIMC/src/test/java/com/mc/icmc/IcmcApplicationTests.java:[13,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[INFO] 
+[INFO] <<< spring-boot:3.5.0:run (default-cli) < test-compile @ icmc <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.0:run (default-cli) @ icmc ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+[32m :: Spring Boot :: [39m              [2m (v3.5.0)[0;39m
+
+[2m2026-04-03T23:19:22.113+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.mc.icmc.IcmcApplication             [0;39m [2m:[0;39m Starting IcmcApplication using Java 17.0.12 with PID 18460 (C:\Users\HP\Desktop\commercant_et_admin\projet_CCE2026-brancheFinal\CIMC\target\classes started by HP in C:\Users\HP\Desktop\commercant_et_admin\projet_CCE2026-brancheFinal\CIMC)
+[2m2026-04-03T23:19:22.115+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.mc.icmc.IcmcApplication             [0;39m [2m:[0;39m The following 1 profile is active: "dev"
+[2m2026-04-03T23:19:22.863+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36m.s.d.r.c.RepositoryConfigurationDelegate[0;39m [2m:[0;39m Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[2m2026-04-03T23:19:22.968+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36m.s.d.r.c.RepositoryConfigurationDelegate[0;39m [2m:[0;39m Finished Spring Data repository scanning in 95 ms. Found 9 JPA repository interfaces.
+[2m2026-04-03T23:19:23.594+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.s.b.w.embedded.tomcat.TomcatWebServer [0;39m [2m:[0;39m Tomcat initialized with port 8089 (http)
+[2m2026-04-03T23:19:23.610+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.apache.catalina.core.StandardService  [0;39m [2m:[0;39m Starting service [Tomcat]
+[2m2026-04-03T23:19:23.610+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.apache.catalina.core.StandardEngine   [0;39m [2m:[0;39m Starting Servlet engine: [Apache Tomcat/10.1.41]
+[2m2026-04-03T23:19:23.674+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.a.c.c.C.[Tomcat].[localhost].[/]      [0;39m [2m:[0;39m Initializing Spring embedded WebApplicationContext
+[2m2026-04-03T23:19:23.675+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mw.s.c.ServletWebServerApplicationContext[0;39m [2m:[0;39m Root WebApplicationContext: initialization completed in 1523 ms
+[2m2026-04-03T23:19:23.771+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.zaxxer.hikari.HikariDataSource      [0;39m [2m:[0;39m HikariPool-1 - Starting...
+[2m2026-04-03T23:19:23.958+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.zaxxer.hikari.pool.HikariPool       [0;39m [2m:[0;39m HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@27da994b
+[2m2026-04-03T23:19:23.961+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.zaxxer.hikari.HikariDataSource      [0;39m [2m:[0;39m HikariPool-1 - Start completed.
+[2m2026-04-03T23:19:24.158+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.database                      [0;39m [2m:[0;39m Set default schema name to public
+[2m2026-04-03T23:19:24.714+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.changelog                     [0;39m [2m:[0;39m Reading from public.databasechangelog
+[2m2026-04-03T23:19:24.817+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.ui                            [0;39m [2m:[0;39m Database is up to date, no changesets to execute
+[2m2026-04-03T23:19:24.819+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.changelog                     [0;39m [2m:[0;39m Reading from public.databasechangelog
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m UPDATE SUMMARY
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m Run:                          0
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m Previously run:              44
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m Filtered out:                 0
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m -------------------------------
+[2m2026-04-03T23:19:24.833+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m Total change sets:           44
+[2m2026-04-03T23:19:24.834+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.util                          [0;39m [2m:[0;39m Update summary generated
+[2m2026-04-03T23:19:24.835+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mliquibase.command                       [0;39m [2m:[0;39m Command execution complete
+[2m2026-04-03T23:19:26.460+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.hibernate.jpa.internal.util.LogHelper [0;39m [2m:[0;39m HHH000204: Processing PersistenceUnitInfo [name: default]
+[2m2026-04-03T23:19:26.520+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36morg.hibernate.Version                   [0;39m [2m:[0;39m HHH000412: Hibernate ORM core version 6.6.15.Final
+[2m2026-04-03T23:19:26.556+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.h.c.internal.RegionFactoryInitiator   [0;39m [2m:[0;39m HHH000026: Second-level cache disabled
+[2m2026-04-03T23:19:26.821+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.s.o.j.p.SpringPersistenceUnitInfo     [0;39m [2m:[0;39m No LoadTimeWeaver setup: ignoring JPA class transformer
+[2m2026-04-03T23:19:26.867+01:00[0;39m [33m WARN[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36morg.hibernate.orm.deprecation           [0;39m [2m:[0;39m HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+[2m2026-04-03T23:19:26.883+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36morg.hibernate.orm.connections.pooling   [0;39m [2m:[0;39m HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 18.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[2m2026-04-03T23:19:28.045+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.h.e.t.j.p.i.JtaPlatformInitiator      [0;39m [2m:[0;39m HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[2m2026-04-03T23:19:28.047+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mj.LocalContainerEntityManagerFactoryBean[0;39m [2m:[0;39m Initialized JPA EntityManagerFactory for persistence unit 'default'
+[2m2026-04-03T23:19:28.341+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.s.d.j.r.query.QueryEnhancerFactory    [0;39m [2m:[0;39m Hibernate is in classpath; If applicable, HQL parser will be used.
+[2m2026-04-03T23:19:29.725+01:00[0;39m [33m WARN[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36m.s.s.UserDetailsServiceAutoConfiguration[0;39m [2m:[0;39m 
+
+Using generated security password: 4d608216-5c22-4d54-b133-9f15ea960522
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[2m2026-04-03T23:19:29.734+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mr$InitializeUserDetailsManagerConfigurer[0;39m [2m:[0;39m Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[2m2026-04-03T23:19:29.974+01:00[0;39m [33m WARN[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mion$DefaultTemplateResolverConfiguration[0;39m [2m:[0;39m Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+[2m2026-04-03T23:19:30.144+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mo.s.b.w.embedded.tomcat.TomcatWebServer [0;39m [2m:[0;39m Tomcat started on port 8089 (http) with context path '/'
+[2m2026-04-03T23:19:30.152+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.mc.icmc.IcmcApplication             [0;39m [2m:[0;39m Started IcmcApplication in 8.419 seconds (process running for 8.756)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_email=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order,
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    join
+        roles r1_0 
+            on r1_0.role_id=u1_0.role_id 
+    left join
+        role_module_actions rma1_0 
+            on r1_0.role_id=rma1_0.role_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    update
+        users 
+    set
+        nationalite_id=?,
+        role_id=?,
+        user_cancel=?,
+        user_code=?,
+        user_code_date_exp=?,
+        user_confirmed_at=?,
+        user_date_added=?,
+        user_date_connect=?,
+        user_date_edit=?,
+        user_email=?,
+        user_failed_login_attempts=?,
+        user_first_name=?,
+        user_focus=?,
+        user_key=?,
+        user_last_name=?,
+        user_lock_until=?,
+        user_name=?,
+        user_parent_id=?,
+        user_password=?,
+        user_phone=?,
+        user_published=?,
+        user_sort_order=? 
+    where
+        id=?
+[2m2026-04-03T23:19:30.500+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [           main] [0;39m[36mcom.mc.icmc.config.Admin                [0;39m [2m:[0;39m Admin déjà existant, mot de passe mis à jour avec succès.
+[2m2026-04-03T23:20:44.692+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [nio-8089-exec-1] [0;39m[36mo.a.c.c.C.[Tomcat].[localhost].[/]      [0;39m [2m:[0;39m Initializing Spring DispatcherServlet 'dispatcherServlet'
+[2m2026-04-03T23:20:44.693+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [nio-8089-exec-1] [0;39m[36mo.s.web.servlet.DispatcherServlet       [0;39m [2m:[0;39m Initializing Servlet 'dispatcherServlet'
+[2m2026-04-03T23:20:44.695+01:00[0;39m [32m INFO[0;39m [35m18460[0;39m [2m--- [stage] [nio-8089-exec-1] [0;39m[36mo.s.web.servlet.DispatcherServlet       [0;39m [2m:[0;39m Completed initialization in 2 ms
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    update
+        commercant 
+    set
+        address=?,
+        birth_date=?,
+        birth_place=?,
+        doc_carte_sejour=?,
+        doc_casier_judiciaire=?,
+        doc_casier_representant=?,
+        doc_infos_responsable=?,
+        doc_passeport=?,
+        doc_passeports_associes=?,
+        legal_form=?,
+        nationalite_id=?,
+        refus_reason=?,
+        rep_name=?,
+        rep_nationality=?,
+        residence_date=?,
+        societe=?,
+        status=?,
+        type_personne=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    update
+        commercant 
+    set
+        address=?,
+        birth_date=?,
+        birth_place=?,
+        doc_carte_sejour=?,
+        doc_casier_judiciaire=?,
+        doc_casier_representant=?,
+        doc_infos_responsable=?,
+        doc_passeport=?,
+        doc_passeports_associes=?,
+        legal_form=?,
+        nationalite_id=?,
+        refus_reason=?,
+        rep_name=?,
+        rep_nationality=?,
+        residence_date=?,
+        societe=?,
+        status=?,
+        type_personne=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_email=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    update
+        commercant 
+    set
+        address=?,
+        birth_date=?,
+        birth_place=?,
+        doc_carte_sejour=?,
+        doc_casier_judiciaire=?,
+        doc_casier_representant=?,
+        doc_infos_responsable=?,
+        doc_passeport=?,
+        doc_passeports_associes=?,
+        legal_form=?,
+        nationalite_id=?,
+        refus_reason=?,
+        rep_name=?,
+        rep_nationality=?,
+        residence_date=?,
+        societe=?,
+        status=?,
+        type_personne=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    update
+        commercant 
+    set
+        address=?,
+        birth_date=?,
+        birth_place=?,
+        doc_carte_sejour=?,
+        doc_casier_judiciaire=?,
+        doc_casier_representant=?,
+        doc_infos_responsable=?,
+        doc_passeport=?,
+        doc_passeports_associes=?,
+        legal_form=?,
+        nationalite_id=?,
+        refus_reason=?,
+        rep_name=?,
+        rep_nationality=?,
+        residence_date=?,
+        societe=?,
+        status=?,
+        type_personne=?,
+        user_id=? 
+    where
+        id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0 
+    left join
+        users u1_0 
+            on u1_0.id=d1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0 
+    where
+        d1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_email=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0 
+    left join
+        users u1_0 
+            on u1_0.id=d1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        rma1_0.role_id,
+        rma1_0.id,
+        rma1_0.action_id,
+        rma1_0.module_id 
+    from
+        role_module_actions rma1_0 
+    where
+        rma1_0.role_id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0 
+    left join
+        users u1_0 
+            on u1_0.id=d1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.activite,
+        d1_0.adresse_activite,
+        d1_0.adresse_siege,
+        d1_0.card_type,
+        d1_0.comite_avis,
+        d1_0.date_added,
+        d1_0.date_emission,
+        d1_0.date_validite,
+        d1_0.document_paths,
+        d1_0.numero_carte,
+        d1_0.pdf_path,
+        d1_0.reference,
+        d1_0.responsable_legal,
+        d1_0.status,
+        d1_0.telephone,
+        d1_0.type,
+        d1_0.user_id 
+    from
+        demande d1_0 
+    left join
+        users u1_0 
+            on u1_0.id=d1_0.user_id 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.nationalite_id,
+        u1_0.role_id,
+        u1_0.user_cancel,
+        u1_0.user_code,
+        u1_0.user_code_date_exp,
+        u1_0.user_confirmed_at,
+        u1_0.user_date_added,
+        u1_0.user_date_connect,
+        u1_0.user_date_edit,
+        u1_0.user_email,
+        u1_0.user_failed_login_attempts,
+        u1_0.user_first_name,
+        u1_0.user_focus,
+        u1_0.user_key,
+        u1_0.user_last_name,
+        u1_0.user_lock_until,
+        u1_0.user_name,
+        u1_0.user_parent_id,
+        u1_0.user_password,
+        u1_0.user_phone,
+        u1_0.user_published,
+        u1_0.user_sort_order 
+    from
+        users u1_0 
+    where
+        u1_0.user_name=?
+Hibernate: 
+    select
+        r1_0.role_id,
+        r1_0.parent_id,
+        r1_0.role_cancel,
+        r1_0.role_date_added,
+        r1_0.role_date_edit,
+        r1_0.role_name,
+        r1_0.role_published,
+        r1_0.role_sort_order 
+    from
+        roles r1_0 
+    where
+        r1_0.role_id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.code,
+        n1_0.nom 
+    from
+        nationalite n1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.birth_date,
+        c1_0.birth_place,
+        c1_0.doc_carte_sejour,
+        c1_0.doc_casier_judiciaire,
+        c1_0.doc_casier_representant,
+        c1_0.doc_infos_responsable,
+        c1_0.doc_passeport,
+        c1_0.doc_passeports_associes,
+        c1_0.legal_form,
+        c1_0.nationalite_id,
+        c1_0.refus_reason,
+        c1_0.rep_name,
+        c1_0.rep_nationality,
+        c1_0.residence_date,
+        c1_0.societe,
+        c1_0.status,
+        c1_0.type_personne,
+        c1_0.user_id 
+    from
+        commercant c1_0 
+    left join
+        users u1_0 
+            on u1_0.id=c1_0.user_id 
+    where
+        u1_0.id=?
+[2m2026-04-03T23:59:53.930+01:00[0;39m [33m WARN[0;39m [35m18460[0;39m [2m--- [stage] [l-1:housekeeper] [0;39m[36mcom.zaxxer.hikari.pool.HikariPool       [0;39m [2m:[0;39m HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m59s264ms22µs200ns).

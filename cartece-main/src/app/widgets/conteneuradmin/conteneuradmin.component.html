@@ -1,0 +1,124 @@
+<div class="admin-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar shadow-lg">
+    <div class="sidebar-header px-4">
+      <div class="logo-area d-flex align-items-center">
+        <div class="logo-box bg-brand text-white me-2 d-flex align-items-center justify-content-center">
+          <i class='bx bxs-shield'></i>
+        </div>
+        <h4 class="text-white mb-0 fw-bold">
+          Cartece<span class="text-brand">Admin</span>
+        </h4>
+      </div>
+    </div>
+
+    <div class="sidebar-menu">
+      <ul class="nav flex-column">
+
+        <!-- Dashboard -->
+        <li class="nav-item">
+          <a routerLink="/admin/dashboard" class="nav-link">
+            <i class='bx bxs-dashboard'></i>
+            <span>Tableau de bord</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/admin/demandes" class="nav-link">
+            <i class='bx bx-building-house'></i>
+            <span>Gestion Demandes</span>
+          </a>
+        </li>
+        
+
+        <!-- Commerçants -->
+        <li class="nav-item">
+          <a routerLink="/admin/commercants" class="nav-link">
+            <i class='bx bx-store'></i>
+            <span>Commerçants</span>
+          </a>
+        </li>
+
+        <!-- Comités -->
+        <li class="nav-item">
+          <a routerLink="/admin/comites" class="nav-link">
+            <i class='bx bx-building-house'></i>
+            <span>Gestion Comités</span>
+          </a>
+        </li>
+
+        <!-- Référentiel -->
+        <li class="nav-item">
+          <a routerLink="/admin/referentiel-unique" class="nav-link">
+            <i class='bx bx-fingerprint'></i>
+            <span>Référentiel unique</span>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="sidebar-footer p-4 mt-auto">
+      <div class="user-pill d-flex align-items-center p-3 bg-dark-soft rounded-3 mb-3">
+        <div class="avatar-sm bg-brand text-white d-flex align-items-center justify-content-center me-2">
+          A
+        </div>
+        <div class="user-meta overflow-hidden">
+          <p class="mb-0 text-white small fw-bold text-truncate">Super Admin</p>
+          <p class="mb-0 text-muted smaller text-truncate">admin@cartece.tn</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <!-- TOP NAVBAR -->
+    <header class="admin-header">
+      <div class="left-header">
+        <!-- Toggle sidebar -->
+        <button class="btn-toggle-sidebar" (click)="toggleSidebar()">
+          <span class="icon">{{ isSidebarOpen ? '☰' : '✖' }}</span>
+        </button>
+    
+        <!-- Titre Dashboard -->
+        <h5 class="mb-0 fw-bold">Dashboard Admin</h5>
+    
+        <!-- Barre de recherche après le titre -->
+        <div class="search-bar d-none d-md-flex">
+          <i class='bx bx-search'></i>
+          <input type="text" placeholder="Rechercher un dossier, un commerçant..."
+                 [(ngModel)]="globalSearchTerm"
+                 (input)="onSearchChange()">
+        </div>
+      </div>
+    
+      <!-- RIGHT: notifications + profile -->
+      <div class="right-header d-flex align-items-center gap-3 ms-auto">
+        <!-- Notifications -->
+        <div class="notifications position-relative d-none d-sm-flex">
+          <i class='bx bx-bell fs-4 text-muted'></i>
+          <span class="badge-dot pulse bg-brand"></span>
+        </div>
+    
+        <!-- Profile -->
+        <div class="admin-profile d-flex align-items-center gap-2">
+          <div class="text-end d-none d-sm-block">
+            <h6 class="mb-0 fw-bold small">Super Admin</h6>
+          </div>
+          <a routerLink="/auth/login">
+            <img src="/assets/img/logout.png" class="rounded-circle" width="38" height="38" alt="avatar">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="admin-content p-4">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+</div>

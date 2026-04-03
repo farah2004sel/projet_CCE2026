@@ -1,0 +1,253 @@
+<div class="auth-container d-flex align-items-center justify-content-center min-vh-100 bg-light py-5">
+  <div class="profile-card shadow-lg p-5 bg-white rounded-4 border-top border-5 border-danger">
+
+    <div class="text-center mb-5">
+      <div class="icon-circle bg-light-danger text-danger mx-auto mb-3">
+        <i class='bx bx-id-card fs-1'></i>
+      </div>
+      <h2 class="fw-bold">Profil Professionnel</h2>
+      <p class="text-muted small">
+        Ces informations seront enregistrées une seule fois et utilisées dans vos demandes ultérieures.
+      </p>
+    </div>
+
+    <form *ngIf="profileForm" [formGroup]="profileForm" (ngSubmit)="save()">
+
+      <!-- Type personne -->
+      <div class="mb-3">
+        <label class="form-label">Type de personne</label>
+        <select class="form-control" formControlName="typePersonne">
+          <option value="physique">Personne physique</option>
+          <option value="morale">Personne morale</option>
+        </select>
+      </div>
+
+      <!-- PERSONNE PHYSIQUE -->
+      <div *ngIf="profileForm.value.typePersonne === 'physique'" class="mb-3">
+        <label class="form-label">Nom complet</label>
+        <input type="text" formControlName="repName" class="form-control" placeholder="Nom complet">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('repName')?.touched && profileForm.get('repName')?.invalid">
+          Le nom complet est obligatoire
+        </div>
+      </div>
+
+      <!-- PERSONNE MORALE -->
+      <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
+        <label class="form-label">Nom de l'entreprise</label>
+        <input type="text" formControlName="societe" class="form-control" placeholder="Nom de l'entreprise">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('societe')?.touched && profileForm.get('societe')?.invalid">
+          Le nom de l'entreprise est obligatoire
+        </div>
+      </div>
+
+      <!-- Forme juridique -->
+      <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
+        <label class="form-label">Forme juridique</label>
+        <input type="text" formControlName="legalForm" class="form-control" placeholder="SARL, SA...">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('legalForm')?.touched && profileForm.get('legalForm')?.invalid">
+          La forme juridique est obligatoire
+        </div>
+      </div>
+
+      <!-- Nationalité -->
+      <div class="mb-3">
+        <label class="form-label">Nationalité</label>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-select formControlName="nationaliteId" placeholder="Sélectionnez votre nationalité">
+            <mat-option *ngFor="let n of nationalites" [value]="n.id">
+              <img [src]="n.flagUrl" width="20" height="14" class="me-2">
+              {{ n.nom }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('nationaliteId')?.touched && profileForm.get('nationaliteId')?.invalid">
+          La nationalité est obligatoire
+        </div>
+      </div>
+
+      <!-- Nationalité représentant -->
+      <div *ngIf="profileForm.value.typePersonne === 'morale'" class="mb-3">
+        <label class="form-label">Nationalité du représentant</label>
+        <input type="text" formControlName="repNationality" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('repNationality')?.touched && profileForm.get('repNationality')?.invalid">
+          La nationalité du représentant est obligatoire
+        </div>
+      </div>
+
+      <!-- Date naissance -->
+      <div class="mb-3">
+        <label class="form-label">Date de naissance / de création</label>
+        <input type="date" formControlName="birthDate" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('birthDate')?.touched && profileForm.get('birthDate')?.invalid">
+          La date est obligatoire
+        </div>
+      </div>
+
+      <!-- Lieu naissance -->
+      <div class="mb-3">
+        <label class="form-label">Lieu de naissance / de création</label>
+        <input type="text" formControlName="birthPlace" class="form-control" placeholder="Ville, Pays">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('birthPlace')?.touched && profileForm.get('birthPlace')?.invalid">
+          Le lieu est obligatoire
+        </div>
+      </div>
+
+      <!-- Date résidence -->
+      <div class="mb-3">
+        <label class="form-label">Date de résidence</label>
+        <input type="date" formControlName="residenceDate" class="form-control">
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('residenceDate')?.touched && profileForm.get('residenceDate')?.invalid">
+          La date de résidence est obligatoire
+        </div>
+      </div>
+
+      <!-- Adresse -->
+      <div class="mb-3">
+        <label class="form-label">Adresse</label>
+        <textarea formControlName="address" class="form-control" rows="3"></textarea>
+        <div class="text-danger small mt-1"
+             *ngIf="profileForm.get('address')?.touched && profileForm.get('address')?.invalid">
+          L'adresse est obligatoire
+        </div>
+      </div>
+
+      <!-- Documents PDF -->
+      <div class="mb-4 border-top pt-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <div class="doc-section-icon"><i class='bx bx-file'></i></div>
+          <h6 class="fw-bold mb-0">Documents requis <small class="text-muted fw-normal">(PDF uniquement)</small></h6>
+        </div>
+        <p class="text-muted small mb-4">Déposez vos documents ou cliquez sur <strong>Modifier</strong> pour remplacer un fichier existant.</p>
+
+        <div *ngIf="profileForm.value.typePersonne === 'physique'" class="doc-grid">
+
+          <!-- Passeport -->
+          <ng-container *ngTemplateOutlet="docCard; context:{
+            key: 'passeport',
+            label: 'Copie du passeport',
+            icon: 'bx-id-card'
+          }"></ng-container>
+
+          <!-- Carte de séjour -->
+          <ng-container *ngTemplateOutlet="docCard; context:{
+            key: 'carteSejour',
+            label: 'Carte de séjour',
+            icon: 'bx-credit-card'
+          }"></ng-container>
+
+        </div>
+
+        <div *ngIf="profileForm.value.typePersonne === 'morale'" class="doc-grid">
+
+          <!-- Passeport représentant -->
+          <ng-container *ngTemplateOutlet="docCard; context:{
+            key: 'passeport',
+            label: 'Passeport du représentant légal',
+            icon: 'bx-id-card'
+          }"></ng-container>
+
+          <!-- Passeports associés -->
+          <ng-container *ngTemplateOutlet="docCard; context:{
+            key: 'passeportsAssocies',
+            label: 'Passeports des associés',
+            icon: 'bx-group'
+          }"></ng-container>
+
+          <!-- Carte de séjour représentant -->
+          <ng-container *ngTemplateOutlet="docCard; context:{
+            key: 'carteSejour',
+            label: 'Carte de séjour du représentant',
+            icon: 'bx-credit-card'
+          }"></ng-container>
+
+        </div>
+      </div>
+
+      <!-- Reusable doc card template -->
+      <ng-template #docCard let-key="key" let-label="label" let-icon="icon">
+        <div class="doc-card" [class.doc-card--uploaded]="getExistingDoc(key)" [class.doc-card--pending]="selectedFiles[key]">
+
+          <!-- State: uploaded -->
+          <ng-container *ngIf="getExistingDoc(key) && !replaceMode[key]">
+            <div class="doc-card__icon doc-card__icon--done">
+              <i class='bx bxs-file-pdf'></i>
+            </div>
+            <div class="doc-card__info">
+              <span class="doc-card__label">{{ label }}</span>
+              <span class="doc-card__status doc-card__status--ok">
+                <i class='bx bx-check-circle'></i> Document déposé
+              </span>
+            </div>
+            <div class="doc-card__actions">
+              <a [href]="getDocUrl(key)" target="_blank" class="doc-btn doc-btn--view">
+                <i class='bx bx-show'></i> Voir
+              </a>
+              <button type="button" class="doc-btn doc-btn--edit" (click)="toggleReplace(key)">
+                <i class='bx bx-pencil'></i> Modifier
+              </button>
+            </div>
+          </ng-container>
+
+          <!-- State: replace mode -->
+          <ng-container *ngIf="getExistingDoc(key) && replaceMode[key]">
+            <div class="doc-card__icon doc-card__icon--edit">
+              <i class='bx bx-upload'></i>
+            </div>
+            <div class="doc-card__info">
+              <span class="doc-card__label">{{ label }}</span>
+              <span class="doc-card__status doc-card__status--replace">Sélectionnez un nouveau fichier PDF</span>
+              <input type="file" class="doc-file-input mt-2" accept="application/pdf"
+                     (change)="onFileSelected($event, key)">
+              <span *ngIf="selectedFiles[key]" class="doc-card__status doc-card__status--ok mt-1">
+                <i class='bx bx-check-circle'></i> {{ selectedFiles[key].name }}
+              </span>
+            </div>
+            <div class="doc-card__actions">
+              <button type="button" class="doc-btn doc-btn--cancel" (click)="toggleReplace(key)">
+                <i class='bx bx-x'></i> Annuler
+              </button>
+            </div>
+          </ng-container>
+
+          <!-- State: not uploaded yet -->
+          <ng-container *ngIf="!getExistingDoc(key)">
+            <div class="doc-card__icon" [class.doc-card__icon--pending]="selectedFiles[key]" [class.doc-card__icon--empty]="!selectedFiles[key]">
+              <i class='bx' [ngClass]="selectedFiles[key] ? 'bxs-file-pdf' : icon"></i>
+            </div>
+            <div class="doc-card__info">
+              <span class="doc-card__label">{{ label }}</span>
+              <span *ngIf="!selectedFiles[key]" class="doc-card__status doc-card__status--empty">Aucun document déposé</span>
+              <span *ngIf="selectedFiles[key]" class="doc-card__status doc-card__status--ok">
+                <i class='bx bx-check-circle'></i> {{ selectedFiles[key].name }}
+              </span>
+            </div>
+            <div class="doc-card__actions">
+              <label class="doc-btn doc-btn--upload">
+                <i class='bx bx-upload'></i> {{ selectedFiles[key] ? 'Changer' : 'Déposer' }}
+                <input type="file" hidden accept="application/pdf" (change)="onFileSelected($event, key)">
+              </label>
+            </div>
+          </ng-container>
+
+        </div>
+      </ng-template>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-danger w-100" [disabled]="loading">
+        <span *ngIf="!loading">Enregistrer les données</span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+      </button>
+
+    </form>
+  </div>
+</div>

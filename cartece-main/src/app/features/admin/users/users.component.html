@@ -1,0 +1,45 @@
+<h2 class="mb-4">Gestion Utilisateurs</h2>
+
+<!-- Loading -->
+<div *ngIf="loading" class="alert alert-info">
+  Chargement des utilisateurs...
+</div>
+
+<!-- Table des utilisateurs -->
+<table class="table table-bordered table-hover" *ngIf="!loading && users.length > 0">
+  <thead class="table-light">
+    <tr>
+      <th>Email</th>
+      <th>Nom</th>
+      <th>Téléphone</th>
+      <th>Role</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{ u.userEmail }}</td>
+      <td>{{ u.userFirstName }} {{ u.userLastName }}</td>
+      <td>{{ u.userPhone }}</td>
+      <td>
+        <span class="badge bg-primary">{{ u.role?.roleName }}</span>
+      </td>
+      <td>
+        <!-- Bouton Désactiver -->
+        <button class="btn btn-warning btn-sm me-2" (click)="deactivate(u.id)">
+          ⏸ Désactiver
+        </button>
+
+        <!-- Bouton Supprimer -->
+        <button class="btn btn-danger btn-sm" (click)="deleteUser(u.id)">
+          🗑 Supprimer
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Message si aucun utilisateur -->
+<div *ngIf="!loading && users.length === 0" class="alert alert-warning">
+  Aucun utilisateur trouvé.
+</div>

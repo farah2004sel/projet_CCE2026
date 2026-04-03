@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+           http://www.liquibase.org/xml/ns/dbchangelog
+           http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="system" id="add-carte-fields-to-demande">
+        <addColumn tableName="demande">
+            <column name="date_validite" type="VARCHAR(50)"/>
+        </addColumn>
+        <addColumn tableName="demande">
+            <column name="date_emission" type="VARCHAR(50)"/>
+        </addColumn>
+        <addColumn tableName="demande">
+            <column name="numero_carte" type="VARCHAR(50)"/>
+        </addColumn>
+        <addColumn tableName="demande">
+            <column name="pdf_path" type="VARCHAR(500)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="system" id="add-nationalite-id-to-users">
+        <preConditions onFail="MARK_RAN">
+            <not><columnExists tableName="users" columnName="nationalite_id"/></not>
+        </preConditions>
+        <addColumn tableName="users">
+            <column name="nationalite_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

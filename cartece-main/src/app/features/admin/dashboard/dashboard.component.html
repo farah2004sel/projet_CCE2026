@@ -1,0 +1,159 @@
+<div class="admin-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+
+  <main class="admin-main">
+    <div class="admin-content p-4">
+      <div class="container-fluid max-width-content">
+
+        <!-- HEADER -->
+        <div class="row mb-4 align-items-end">
+          <div class="col-lg-8">
+            <h1 class="fw-bold mb-1">Bonjour, Admin 👋</h1>
+            <p class="text-muted mb-0">Voici l'état actuel des demandes et de la gestion de votre plateforme.</p>
+          </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="card-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Utilisateurs</h6>
+                <h2 class="stat-number">{{ totalUsers }}</h2>
+                <a routerLink="/admin/users" class="stat-link">Voir la liste</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="card-icon"><i class="bi bi-shop"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Commerçants</h6>
+                <h2 class="stat-number">{{ totalCommercants }}</h2>
+                <a routerLink="/admin/commercants" class="stat-link">Gérer</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="card-icon"><i class="bi bi-hourglass-split"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Demandes Actives</h6>
+                <h2 class="stat-number">{{ demandesActives }}</h2>
+                <a routerLink="/admin/demandes" class="stat-link">Traiter</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="card-icon"><i class="bi bi-x-circle-fill"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Dossiers Rejetés</h6>
+                <h2 class="stat-number">{{ dossiersRejetes }}</h2>
+                <a routerLink="/admin/demandes" class="stat-link">Voir les détails</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE + ACTIVITIES -->
+        <div class="row g-4 mt-2">
+
+          <!-- TABLE DEMANDES RECENTES -->
+          <div class="col-xl-8">
+            <div class="main-card">
+              <div class="card-header-custom d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="fw-bold mb-0">Demandes Récentes</h5>
+                  <p class="text-muted small mb-0">{{ recentDemandes.length }} dossier(s) les plus récents</p>
+                </div>
+                <a routerLink="/admin/demandes" class="btn-voir-tout">Voir tout →</a>
+              </div>
+
+              <div class="table-wrapper">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Commerçant</th>
+                      <th>Référence</th>
+                      <th>Date soumission</th>
+                      <th>Statut</th>
+                      <th class="text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngIf="recentDemandes.length === 0">
+                      <td colspan="5" class="text-center text-muted py-4">Aucune demande trouvée</td>
+                    </tr>
+                    <tr *ngFor="let d of recentDemandes" class="table-row">
+                      <td>
+                        <div class="d-flex align-items-center gap-3">
+                          <div class="avatar-initials">{{ getInitials(d.responsableLegal || d.reference) }}</div>
+                          <div>
+                            <p class="mb-0 fw-semibold small">{{ d.responsableLegal || '—' }}</p>
+                            <p class="mb-0 text-muted" style="font-size:0.75rem;">{{ d.activite || d.type }}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="ref-badge">{{ d.reference }}</span>
+                      </td>
+                      <td class="text-muted small">
+                        {{ d.dateAdded | date:'dd MMM yyyy' }}
+                      </td>
+                      <td>
+                        <span class="status-badge" [ngClass]="getStatusClass(d.status)">
+                          {{ getStatusLabel(d.status) }}
+                        </span>
+                      </td>
+                      <td class="text-center">
+                        <a [routerLink]="['/admin/demandes']" class="btn-action">
+                          <i class="bi bi-eye"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVITES RECENTES -->
+          <div class="col-xl-4">
+            <div class="main-card h-100 d-flex flex-column">
+              <div class="card-header-custom">
+                <h5 class="fw-bold mb-0">Activités Récentes</h5>
+                <p class="text-muted small mb-0">Mises à jour en temps réel</p>
+              </div>
+
+              <div class="timeline-wrapper flex-grow-1 px-4 py-3">
+                <div *ngIf="recentActivities.length === 0" class="text-center text-muted py-4 small">
+                  Aucune activité récente
+                </div>
+                <div class="timeline-item" *ngFor="let act of recentActivities; let last = last">
+                  <div class="timeline-left">
+                    <div class="timeline-icon" [ngClass]="'act-' + act.color">
+                      <i class="bx" [ngClass]="act.icon"></i>
+                    </div>
+                    <div class="timeline-line" *ngIf="!last"></div>
+                  </div>
+                  <div class="timeline-body">
+                    <p class="small fw-semibold mb-0">{{ act.title }}</p>
+                    <p class="smaller text-muted mb-0">{{ act.time }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-custom text-center">
+                <a routerLink="/admin/demandes" class="text-primary small fw-bold text-decoration-none">
+                  Voir tout l'historique →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

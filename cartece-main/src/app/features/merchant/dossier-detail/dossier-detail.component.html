@@ -1,0 +1,167 @@
+<div class="detail-wrapper py-4 px-3 px-md-4">
+
+    <!-- HEADER -->
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <button class="btn-back" (click)="goBack()">
+        <i class='bx bx-arrow-back'></i>
+      </button>
+      <div>
+        <h3 class="fw-bold mb-0">
+          Dossier <span class="text-danger">{{ request?.reference }}</span>
+        </h3>
+        <p class="text-muted small mb-0">Détail complet de votre dossier</p>
+      </div>
+    </div>
+  
+    <!-- SPINNER -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-danger" role="status"></div>
+      <p class="text-muted mt-3">Chargement du dossier...</p>
+    </div>
+  
+    <ng-container *ngIf="!loading">
+  
+      <!-- STATUT -->
+      <div class="status-banner rounded-3 px-4 py-3 d-flex align-items-center gap-3 mb-4"
+        [ngClass]="{
+          'banner-warning': request?.status === 'En attente',
+          'banner-primary': request?.status === 'Traitement',
+          'banner-success': request?.status === 'Validé',
+          'banner-danger':  request?.status === 'Rejeté' || request?.status === 'Refusé'
+        }">
+        <i class='bx fs-4'
+          [ngClass]="{
+            'bx-time-five':    request?.status === 'En attente',
+            'bx-loader-circle bx-spin': request?.status === 'Traitement',
+            'bx-check-shield': request?.status === 'Validé',
+            'bx-x-circle':     request?.status === 'Rejeté' || request?.status === 'Refusé'
+          }"></i>
+        <div>
+          <p class="fw-bold mb-0">{{ request?.status }}</p>
+          <p class="small mb-0 opacity-75">Date : {{ request?.date || request?.dateAdded }}</p>
+        </div>
+      </div>
+  
+      <div class="row g-4">
+  
+        <!-- COLONNE GAUCHE -->
+        <div class="col-lg-8">
+  
+          <!-- INFOS DEMANDE -->
+          <div class="detail-card rounded-4 p-4 mb-4">
+            <p class="section-title"><i class='bx bx-file-blank me-2'></i>Informations de la demande</p>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Référence</span>
+                <span class="info-value">{{ request?.reference }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Type</span>
+                <span class="info-value">{{ request?.type }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Date de dépôt</span>
+                <span class="info-value">{{ request?.date || request?.dateAdded }}</span>
+              </div>
+              <div class="info-item" *ngIf="request?.cardType">
+                <span class="info-label">Type de carte</span>
+                <span class="info-value">{{ request?.cardType }}</span>
+              </div>
+            </div>
+  
+            <!-- Motif rejet -->
+            <div *ngIf="request?.status === 'Rejeté' || request?.status === 'Refusé'" class="reject-block mt-3">
+              <p class="reject-label"><i class='bx bx-error-circle me-1'></i>Motif du rejet</p>
+              <p class="reject-text">{{ request?.rejectReason || 'Non précisé' }}</p>
+              <div *ngIf="request?.avisComite">
+                <p class="reject-label mt-2"><i class='bx bx-group me-1'></i>Avis du comité</p>
+                <p class="reject-text">{{ request?.avisComite }}</p>
+              </div>
+            </div>
+          </div>
+  
+          <!-- DOCUMENTS DE LA DEMANDE -->
+          <div class="detail-card rounded-4 p-4 mb-4">
+            <p class="section-title">
+              <i class='bx bx-paperclip me-2'></i>Documents de la demande
+              <span class="badge bg-light text-muted ms-2 fw-normal">{{ getRequestDocuments().length }}</span>
+            </p>
+            <div *ngIf="getRequestDocuments().length === 0" class="empty-docs">
+              <i class='bx bx-folder-open d-block mb-2 opacity-25 fs-1'></i>
+              Aucun document joint à cette demande.
+            </div>
+            <div class="doc-list" *ngIf="getRequestDocuments().length > 0">
+              <div class="doc-item" *ngFor="let doc of getRequestDocuments()">
+                <div class="doc-icon"><i class='bx bxs-file-pdf'></i></div>
+                <span class="doc-name">{{ getFileName(doc) }}</span>
+                <span class="doc-badge">PDF</span>
+              </div>
+            </div>
+          </div>
+  
+          <!-- DOCUMENTS DU PROFIL -->
+          <div class="detail-card rounded-4 p-4">
+            <p class="section-title">
+              <i class='bx bx-id-card me-2'></i>Documents du profil
+              <span class="badge bg-light text-muted ms-2 fw-normal">{{ profileDocuments.length }}</span>
+            </p>
+            <div *ngIf="profileDocuments.length === 0" class="empty-docs">
+              <i class='bx bx-folder-open d-block mb-2 opacity-25 fs-1'></i>
+              Aucun document de profil enregistré.
+            </div>
+            <div class="doc-list" *ngIf="profileDocuments.length > 0">
+              <div class="doc-item" *ngFor="let doc of profileDocuments">
+                <div class="doc-icon"><i class='bx bxs-file-pdf'></i></div>
+                <span class="doc-name">{{ getFileName(doc) }}</span>
+                <span class="doc-badge">PDF</span>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+  
+        <!-- COLONNE DROITE : profil -->
+        <div class="col-lg-4">
+          <div class="detail-card rounded-4 p-4" *ngIf="profile">
+            <p class="section-title"><i class='bx bx-user me-2'></i>Profil du demandeur</p>
+            <div class="profile-avatar mx-auto mb-3">
+              <i class='bx bx-user fs-2'></i>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div class="profile-field" *ngIf="profile.repName">
+                <span class="info-label">Nom complet</span>
+                <span class="info-value">{{ profile.repName }}</span>
+              </div>
+              <div class="profile-field" *ngIf="profile.typePersonne">
+                <span class="info-label">Type</span>
+                <span class="info-value text-capitalize">{{ profile.typePersonne }}</span>
+              </div>
+              <div class="profile-field" *ngIf="profile.societe">
+                <span class="info-label">Société</span>
+                <span class="info-value">{{ profile.societe }}</span>
+              </div>
+              <div class="profile-field" *ngIf="profile.birthDate">
+                <span class="info-label">Date de naissance</span>
+                <span class="info-value">{{ profile.birthDate }}</span>
+              </div>
+              <div class="profile-field" *ngIf="profile.birthPlace">
+                <span class="info-label">Lieu de naissance</span>
+                <span class="info-value">{{ profile.birthPlace }}</span>
+              </div>
+              <div class="profile-field" *ngIf="profile.address">
+                <span class="info-label">Adresse</span>
+                <span class="info-value">{{ profile.address }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-card rounded-4 p-4 text-center text-muted" *ngIf="!profile">
+            <i class='bx bx-user-x d-block mb-2 opacity-25 fs-1'></i>
+            <p class="small mb-0">Profil non disponible</p>
+          </div>
+        </div>
+  
+      </div>
+    </ng-container>
+  
+  </div>
+  

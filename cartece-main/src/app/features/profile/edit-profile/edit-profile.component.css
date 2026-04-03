@@ -1,0 +1,201 @@
+/* ---- General form fields ---- */
+input, select, textarea {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+  padding: 0.75rem 1rem;
+  background-color: #f8f9fa;
+  transition: border-color 0.3s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #ff4d29;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(255,77,41,0.25);
+}
+
+/* ---- Document section header icon ---- */
+.doc-section-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff0ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff4d29;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ---- Document grid ---- */
+.doc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---- Document card ---- */
+.doc-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.doc-card:hover {
+  border-color: #ff4d29;
+  box-shadow: 0 2px 12px rgba(255, 77, 41, 0.08);
+}
+.doc-card--uploaded {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+.doc-card--uploaded:hover {
+  border-color: #4ade80;
+  box-shadow: 0 2px 12px rgba(74, 222, 128, 0.1);
+}
+.doc-card--pending {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+/* ---- Doc card icon ---- */
+.doc-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.doc-card__icon--done {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.doc-card__icon--edit {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+.doc-card__icon--empty {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+.doc-card__icon--pending {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* ---- Doc card info ---- */
+.doc-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.doc-card__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-card__status {
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.doc-card__status--ok   { color: #16a34a; }
+.doc-card__status--empty { color: #94a3b8; }
+.doc-card__status--replace { color: #b45309; }
+
+/* ---- Hidden file input in replace mode ---- */
+.doc-file-input {
+  font-size: 0.78rem;
+  border-radius: 6px;
+  border: 1px dashed #94a3b8;
+  padding: 0.35rem 0.6rem;
+  background: white;
+  color: #475569;
+  width: 100%;
+  cursor: pointer;
+}
+.doc-file-input:focus { outline: none; border-color: #ff4d29; }
+
+/* ---- Doc card actions ---- */
+.doc-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* ---- Action buttons ---- */
+.doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.doc-btn--view {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: white;
+}
+.doc-btn--view:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+.doc-btn--edit {
+  color: #ff4d29;
+  border-color: #ffcfb8;
+  background: white;
+}
+.doc-btn--edit:hover {
+  background: #ff4d29;
+  color: white;
+  border-color: #ff4d29;
+}
+.doc-btn--upload {
+  color: #16a34a;
+  border-color: #bbf7d0;
+  background: white;
+}
+.doc-btn--upload:hover {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+.doc-btn--cancel {
+  color: #64748b;
+  border-color: #e2e8f0;
+  background: white;
+}
+.doc-btn--cancel:hover {
+  background: #64748b;
+  color: white;
+  border-color: #64748b;
+}
+
+/* ---- Misc ---- */
+.bg-dark-merchant { background-color: #1e1e2d; }
+.icon-circle { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.bg-brand { background-color: #ff4d29; }
+.btn-light { background-color: #f1f5f9; color: #64748b; }
+.btn-light:hover { background-color: #8d9197; }
+.transition-all { transition: all 0.2s ease-in-out; }

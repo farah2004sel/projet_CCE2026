@@ -1,0 +1,242 @@
+<div class="dashboard-wrapper animate__animated animate__fadeIn">
+  
+  <!-- ALERTE COMPTE INACTIF -->
+  <div *ngIf="commercantStatus === 'INACTIVE'" class="alert-inactive mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <i class='bx bx-block fs-3 text-danger'></i>
+      <div>
+        <h6 class="fw-bold mb-0 text-danger">Compte désactivé</h6>
+        <p class="mb-0 small text-muted">Votre compte a été désactivé par l'administration. Vous ne pouvez pas soumettre de nouvelles demandes. Contactez l'administrateur pour plus d'informations.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME HEADER -->
+  <div class="welcome-header d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h2 class="fw-bold text-dark mb-1">Bonjour, <span class="text-primary-accent">{{ profileData?.userFirstName || 'Marchand' }}</span> 👋</h2>
+      <p class="text-muted mb-0">Voici le récapitulatif de votre activité professionnelle.</p>
+      <!-- Badge statut compte -->
+      <span class="account-status-badge mt-2 d-inline-flex" [class.active]="commercantStatus !== 'INACTIVE'" [class.inactive]="commercantStatus === 'INACTIVE'">
+        <span class="dot"></span>
+        {{ commercantStatus === 'INACTIVE' ? 'Compte inactif' : 'Compte actif' }}
+      </span>
+    </div>
+    <button *ngIf="isAccountActive" routerLink="/commercant/new-request" class="btn btn-gradient-primary shadow-sm px-4 py-2 rounded-pill">
+      <i class='bx bx-plus-circle me-2 align-middle fs-5'></i>Faire une demande
+    </button>
+    <button *ngIf="!isAccountActive" class="btn btn-secondary shadow-sm px-4 py-2 rounded-pill" disabled title="Compte désactivé">
+      <i class='bx bx-block me-2 align-middle fs-5'></i>Demande désactivée
+    </button>
+  </div>
+
+  <!-- STATS GRID -->
+  <div class="row g-4 mb-5 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+    
+    <!-- STAT 1: Total -->
+    <div class="col-md-3">
+      <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
+        <div class="icon-shape bg-soft-primary text-primary-accent rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-folder-open fs-3'></i>
+        </div>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">Total Demandes</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ totalRequests }}</h2>
+        <div class="card-bg-icon">
+          <i class='bx bx-folder-open'></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT 2: Pending -->
+    <div class="col-md-3">
+      <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
+        <div class="icon-shape bg-soft-warning text-warning rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-time-five fs-3'></i>
+        </div>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">En Cours</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ pendingRequests }}</h2>
+        <div class="card-bg-icon">
+          <i class='bx bx-time-five'></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT 3: Validated -->
+    <div class="col-md-3">
+      <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
+        <div class="icon-shape bg-soft-success text-success rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-check-shield fs-3'></i>
+        </div>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">Validées</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ validatedRequests }}</h2>
+        <div class="card-bg-icon">
+          <i class='bx bx-check-shield'></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT 4: Rejected -->
+    <div class="col-md-3">
+      <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
+        <div class="icon-shape bg-soft-danger text-danger rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-x-circle fs-3'></i>
+        </div>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">Refusées</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ rejectedRequests }}</h2>
+        <div class="card-bg-icon">
+          <i class='bx bx-x-circle'></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+    <!-- LEFT COLUMN: Requests List -->
+    <div class="col-lg-8">
+      <div class="dashboard-panel bg-white rounded-4 shadow-sm p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <h5 class="fw-bold text-dark mb-0 font-outfit">
+            <i class='bx bx-list-ul me-2 text-primary-accent'></i>Dossiers Récents
+          </h5>
+          <a routerLink="/commercant/request-list" class="text-decoration-none small fw-bold text-primary-accent d-flex align-items-center">
+            Voir tout <i class='bx bx-chevron-right ms-1'></i>
+          </a>
+        </div>
+        
+        <!-- IF NO REQUESTS -->
+        <div *ngIf="requests.length === 0" class="text-center py-5">
+          <div class="empty-state-icon mb-3 text-muted opacity-25">
+            <i class='bx bx-folder-minus fs-1'></i>
+          </div>
+          <p class="text-muted mb-0">Vous n'avez aucune demande en cours.</p>
+        </div>
+
+        <!-- LIST RECENT REQUESTS -->
+        <div class="request-list-container" *ngIf="requests.length > 0">
+          <div *ngFor="let req of requests | slice:0:3" class="request-item rounded-3 mb-3 p-3 transition-all border d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-circle shadow-sm" [ngClass]="{
+                  'bg-soft-warning text-warning': req.status === 'En attente',
+                  'bg-soft-primary text-primary-accent': req.status === 'Traitement',
+                  'bg-soft-success text-success': req.status === 'Validé',
+                  'bg-soft-danger text-danger': req.status === 'Refusé'
+                }">
+                <i class='bx fs-4' [ngClass]="{
+                  'bx-time-five': req.status === 'En attente',
+                  'bx-loader-circle bx-spin': req.status === 'Traitement',
+                  'bx-check': req.status === 'Validé',
+                  'bx-x': req.status === 'Refusé'
+                }"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-1 font-outfit">{{ req.reference }}</h6>
+                <p class="mb-0 text-muted small">Type : {{ req.type }}</p>
+              </div>
+            </div>
+            
+            <span class="modern-badge rounded-pill fw-bold" [ngClass]="{
+                'badge-warning': req.status === 'En attente',
+                'badge-primary': req.status === 'Traitement',
+                'badge-success': req.status === 'Validé',
+                'badge-danger': req.status === 'Refusé'
+              }">
+              {{ req.status }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Virtual Card & Timeline -->
+    <div class="col-lg-4">
+      <!-- CARTE COMMERÇANT -->
+      <div class="dashboard-panel bg-white rounded-4 shadow-sm p-4 mb-4">
+        <h6 class="fw-bold text-dark mb-3 border-bottom pb-3">
+          <i class='bx bx-id-card me-2 text-danger'></i>Carte Commerçant
+        </h6>
+
+        <!-- Non soumise -->
+        <div *ngIf="carteStatut === 'non-soumise'" class="text-center py-3">
+          <i class='bx bx-file-blank fs-1 text-muted opacity-50 d-block mb-2'></i>
+          <p class="text-muted small mb-2">Aucune demande soumise.</p>
+          <a *ngIf="isAccountActive" routerLink="/commercant/new-request" class="btn btn-sm btn-outline-danger rounded-pill">
+            Faire une demande
+          </a>
+          <span *ngIf="!isAccountActive" class="badge bg-danger px-3 py-2 rounded-pill small">Compte inactif</span>
+        </div>
+
+        <!-- En cours -->
+        <div *ngIf="carteStatut === 'en-cours'" class="text-center py-3">
+          <i class='bx bx-time-five fs-1 text-warning d-block mb-2'></i>
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2">En cours d'examen</span>
+          <p class="text-muted small mb-0">Votre demande est en cours de traitement par le comité.</p>
+        </div>
+
+        <!-- Carte prête -->
+        <div *ngIf="carteStatut === 'carte-prete'">
+          <div class="virtual-card p-3 rounded-3 shadow text-white mb-3 position-relative overflow-hidden" style="background: linear-gradient(135deg, #dc3545, #a71d2a);">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <p class="small opacity-75 mb-0 text-uppercase fw-bold">Carte Commerçant</p>
+                <h6 class="fw-bold mb-0">{{ (profileData?.userFirstName || '') + ' ' + (profileData?.userLastName || '') | uppercase }}</h6>
+              </div>
+              <i class='bx bx-chip fs-2 opacity-50'></i>
+            </div>
+            <div class="d-flex justify-content-between align-items-end">
+              <div>
+                <p class="small opacity-60 mb-0">N° {{ carteRequest?.numeroCarte }}</p>
+                <p class="small opacity-60 mb-0">Valide jusqu'au {{ carteRequest?.dateValidite }}</p>
+              </div>
+              <span class="badge bg-success px-2 py-1 rounded-pill small">ACTIVE</span>
+            </div>
+          </div>
+          <button class="btn btn-danger w-100 rounded-pill" (click)="downloadCarte()">
+            <i class='bx bx-download me-2'></i>Télécharger la carte PDF
+          </button>
+        </div>
+
+        <!-- Rejetée -->
+        <div *ngIf="carteStatut === 'rejetee'" class="text-center py-3">
+          <i class='bx bx-x-circle fs-1 text-danger d-block mb-2'></i>
+          <span class="badge bg-danger px-3 py-2 rounded-pill mb-2">Demande rejetée</span>
+          <p class="text-muted small mb-2">Votre demande n'a pas été approuvée.</p>
+          <a routerLink="/commercant/new-request" class="btn btn-sm btn-outline-danger rounded-pill">
+            Nouvelle demande
+          </a>
+        </div>
+      </div>
+
+      <!-- TIMELINE / NOTIFS -->
+      <div class="dashboard-panel bg-white rounded-4 shadow-sm p-4">
+        <h6 class="fw-bold text-dark mb-4 border-bottom pb-3 font-outfit">Activité Récente</h6>
+        
+        <div class="timeline ps-3 border-start border-2 border-light position-relative">
+          <div class="timeline-item mb-4 position-relative">
+            <span class="timeline-dot bg-primary-accent border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
+            <div class="ms-3">
+              <h6 class="fw-bold mb-1 small text-dark">Connexion Réussie</h6>
+              <p class="text-muted smaller mb-0">Aujourd'hui</p>
+            </div>
+          </div>
+          <div class="timeline-item mb-4 position-relative">
+            <span class="timeline-dot bg-warning border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
+            <div class="ms-3">
+              <h6 class="fw-bold mb-1 small text-dark">Mise à jour du profil</h6>
+              <p class="text-muted smaller mb-0">Récemment</p>
+            </div>
+          </div>
+          <div class="timeline-item position-relative">
+            <span class="timeline-dot bg-success border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
+            <div class="ms-3">
+              <h6 class="fw-bold mb-1 small text-dark">Inscription au portail</h6>
+              <p class="text-muted smaller mb-0">Première connexion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

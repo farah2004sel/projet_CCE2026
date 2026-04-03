@@ -1,0 +1,570 @@
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+vendor.js                                       | vendor                            |   3.90 MB |
+styles.css, styles.js                           | styles                            | 637.10 kB |
+polyfills.js                                    | polyfills                         | 252.55 kB |
+main.js                                         | main                              | 216.05 kB |
+scripts.js                                      | scripts                           | 208.09 kB |
+runtime.js                                      | runtime                           |  12.64 kB |
+
+| Initial Total                     |   5.19 MB
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_admin_admin_module_ts.js       | features-admin-admin-module       | 222.00 kB |
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 147.21 kB |
+src_app_features_profile_profile_module_ts.js   | features-profile-profile-module   |  95.10 kB |
+common.js                                       | common                            |   5.17 kB |
+
+Build at: 2026-04-03T20:03:10.326Z - Hash: 76a5f248cc9a01b5 - Time: 5364ms
+
+./src/assets/css/bootstrap.min.css - Warning: Module Warning (from ./node_modules/postcss-loader/dist/cjs.js):
+(6:29521) from "autoprefixer" plugin: Replace color-adjust to print-color-adjust. The color-adjust shorthand is currently deprecated.
+
+Code:
+  color-adjust:exact
+
+
+Warning: C:\Users\HP\Desktop\commercant_et_admin\projet_CCE2026-brancheFinal\cartece-main\src\app\shared\local-storage.service.ts depends on 'crypto-js'. CommonJS or AMD dependencies can cause optimization bailouts.
+For more info see: https://angular.io/guide/build#configuring-commonjs-dependencies
+
+
+
+** Angular Live Development Server is listening on localhost:4201, open your browser on http://localhost:4201/ **
+
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 224.44 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T20:22:29.419Z - Hash: bb7cda3e92cb23c3 - Time: 1674ms
+
+Error: src/app/features/admin/dashboard/dashboard.component.html:104:44 - error TS2339: Property 'dummyDemandes' does not exist on type 'DashboardComponent'.
+
+104                       <tr *ngFor="let d of dummyDemandes">
+                                               ~~~~~~~~~~~~~
+
+  src/app/features/admin/dashboard/dashboard.component.ts:9:16
+    9   templateUrl: './dashboard.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+Error: src/app/features/admin/dashboard/dashboard.component.html:142:65 - error TS2339: Property 'dummyActivities' does not exist on type 'DashboardComponent'.
+
+142                   <div class="timeline-item" *ngFor="let act of dummyActivities">
+                                                                    ~~~~~~~~~~~~~~~
+
+  src/app/features/admin/dashboard/dashboard.component.ts:9:16
+    9   templateUrl: './dashboard.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component DashboardComponent.
+
+
+
+
+× Failed to compile.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 226.39 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T20:23:08.784Z - Hash: 689c78cd68e86d13 - Time: 734ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 225.26 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T20:29:02.669Z - Hash: 013f0707f0433b7e - Time: 1177ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 223.83 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T20:29:56.708Z - Hash: 13df2e1532837e1c - Time: 695ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 224.✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 223.98 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:35:41.265Z - Hash: 8e768283eb68202f - Time: 546ms
+
+Error: src/app/features/admin/commercants/commercants.component.html:44:18 - error TS2339: Property 'deactivate' does not exist on type 'CommercantsComponent'.
+
+44         (click)="deactivate(c.id)"
+                    ~~~~~~~~~~
+
+  src/app/features/admin/commercants/commercants.component.ts:7:16
+    7   templateUrl: './commercants.component.html',
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component CommercantsComponent.
+
+
+
+
+× Failed to compile.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 228.10 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:36:08.198Z - Hash: 3c382b91434a9656 - Time: 458ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 240.4✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Ra✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 147.66 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:37:38.742Z - Hash: 87ad5e808fba0bd5 - Time: 842ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 151.50 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:37:56.569Z - Hash: 203329dd5a48f9aa - Time: 501ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 152.86 kB
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                   ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 154.90 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:38:26.394Z - Hash: a82bb80126b77a7f - Time: 803ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_t✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                   ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 154.90 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:45:32.321Z - Hash: 09f7412d142bb8d1 - Time: 548ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 154.90 kB
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                   ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 154.93 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:46:08.737Z - Hash: f3388a23a7dee5c6 - Time: 577ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_t✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                   ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 240.42 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:57:48.111Z - Hash: 953ee6062ea5dbfa - Time: 641ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 239.9✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Ra✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 239.9✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Ra✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 240.51 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:58:21.790Z - Hash: 96ec83868ca14d85 - Time: 487ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 240.7✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Ra✔ Browser application bundle generation complete.
+
+Initial Chunk Files                       | Names                       |  Raw Size
+runtime.js                                | runtime                     |  12.64 kB |
+
+Lazy Chunk Files                          | Names                       |  Raw Size
+src_app_features_admin_admin_module_ts.js | features-admin-admin-module | 241.22 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T21:59:29.922Z - Hash: f61f223719e2df01 - Time: 442ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-profile-profile-module | 95.13 kB |
+
+8 unchanged chun
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js     ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-profile-profile-module | 95.50 kB |
+
+8 unchanged chun
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js    ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                             | Names                             |  Raw Size
+runtime.js                                      | runtime                           |  12.64 kB |
+
+Lazy Chunk Files                                | Names                             |  Raw Size
+src_app_features_merchant_merchant_module_ts.js | features-merchant-merchant-module | 155.28 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T22:02:06.831Z - Hash: 66c5de0325369566 - Time: 854ms
+
+√ Compiled successfully.
+✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-p✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-profile-profile-module | 95.50 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T22:16:58.247Z - Hash: 6dd49f6dcf932466 - Time: 697ms
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:163:32 - error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+
+163       <div class="mb-4" *ngIf="existingDocuments.length > 0">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  src/app/features/profile/edit-profile/edit-profile.component.ts:17:16
+    17   templateUrl: './edit-profile.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component EditProfileComponent.
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:163:50 - error TS4111: Property 'length' comes from an index signature, so it must be accessed with ['length'].
+
+163       <div class="mb-4" *ngIf="existingDocuments.length > 0">
+                                                     ~~~~~~
+
+  src/app/features/profile/edit-profile/edit-profile.component.ts:17:16
+    17   templateUrl: './edit-profile.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component EditProfileComponent.
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:167:30 - error TS2322: Type '{ [key: string]: string; }' is not assignable to type 'NgIterable<string> | null | undefined'.
+
+167         <div *ngFor="let doc of existingDocuments"
+                                 ~~
+
+  src/app/features/profile/edit-profile/edit-profile.component.ts:17:16
+    17   templateUrl: './edit-profile.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component EditProfileComponent.
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.ts:149:9 - error TS2322: Type 'any[]' is not assignable to type '{ [key: string]: string; }'.
+  Index signature for type 'string' is missing in type 'any[]'.
+
+149         this.existingDocuments = res;
+            ~~~~~~~~~~~~~~~~~~~~~~
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.ts:151:9 - error TS2322: Type 'string[]' is not assignable to type '{ [key: string]: string; }'.
+  Index signature for type 'string' is missing in type 'string[]'.
+
+151         this.existingDocuments = res.split(';').filter((p: string) => p.trim());
+            ~~~~~~~~~~~~~~~~~~~~~~
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.ts:153:9 - error TS2322: Type 'string[]' is not assignable to type '{ [key: string]: string; }'.
+
+153         this.existingDocuments = Object.values(res✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-p✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           | Raw Size
+runtime.js                                    | runtime                         | 12.64 kB |
+
+Lazy Chunk Files                              | Names                           | Raw Size
+src_app_features_profile_profile_module_ts.js | features-profile-profile-module | 95.54 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T22:17:18.326Z - Hash: 306efb4eb96364a3 - Time: 679ms
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:163:32 - error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+
+163       <div class="mb-4" *ngIf="existingDocuments.length > 0">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  src/app/features/profile/edit-profile/edit-profile.component.ts:17:16
+    17   templateUrl: './edit-profile.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component EditProfileComponent.
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:163:50 - error TS4111: Property 'length' comes from an index signature, so it must be accessed with ['length'].
+
+163       <div class="mb-4" *ngIf="existingDocuments.length > 0">
+                                                     ~~~~~~
+
+  src/app/features/profile/edit-profile/edit-profile.component.ts:17:16
+    17   templateUrl: './edit-profile.component.html',
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Error occurs in the template of component EditProfileComponent.
+
+
+Error: src/app/features/profile/edit-profile/edit-profile.component.html:167:30 - error TS2322: Type '{ [key: string]: string; }' is not assignable to type 'NgIterable<string> | null | un✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js       ✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | feature✔ Browser application bundle generation complete.
+
+Initial Chunk Files                           | Names                           |  Raw Size
+runtime.js                                    | runtime                         |  12.64 kB |
+
+Lazy Chunk Files                              | Names                           |  Raw Size
+src_app_features_profile_profile_module_ts.js | features-profile-profile-module | 119.12 kB |
+
+8 unchanged chunks
+
+Build at: 2026-04-03T22:36:26.729Z - Hash: fe3b9d3d54819c5c - Time: 854ms
+
+√ Compiled successfully.
