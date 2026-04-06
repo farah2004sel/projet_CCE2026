@@ -15,41 +15,41 @@
         <!-- STAT CARDS -->
         <div class="row g-3 mb-4">
           <div class="col-md-3">
-            <div class="stat-card">
-              <div class="card-icon"><i class="bi bi-people-fill"></i></div>
-              <div class="card-content">
-                <h6 class="stat-title">Utilisateurs</h6>
-                <h2 class="stat-number">{{ totalUsers }}</h2>
-                <a routerLink="/admin/users" class="stat-link">Voir la liste</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="stat-card">
-              <div class="card-icon"><i class="bi bi-shop"></i></div>
-              <div class="card-content">
-                <h6 class="stat-title">Commerçants</h6>
-                <h2 class="stat-number">{{ totalCommercants }}</h2>
-                <a routerLink="/admin/commercants" class="stat-link">Gérer</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="stat-card">
+            <div class="stat-card stat-card--warning">
               <div class="card-icon"><i class="bi bi-hourglass-split"></i></div>
               <div class="card-content">
-                <h6 class="stat-title">Demandes Actives</h6>
-                <h2 class="stat-number">{{ demandesActives }}</h2>
+                <h6 class="stat-title">Dossiers en Attente</h6>
+                <h2 class="stat-number">{{ demandesEnAttente }}</h2>
                 <a routerLink="/admin/demandes" class="stat-link">Traiter</a>
               </div>
             </div>
           </div>
           <div class="col-md-3">
-            <div class="stat-card">
+            <div class="stat-card stat-card--primary">
+              <div class="card-icon"><i class="bi bi-arrow-repeat"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Dossiers en Cours</h6>
+                <h2 class="stat-number">{{ demandesEnCours }}</h2>
+                <a routerLink="/admin/demandes" class="stat-link">Voir</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card stat-card--success">
+              <div class="card-icon"><i class="bi bi-check-circle-fill"></i></div>
+              <div class="card-content">
+                <h6 class="stat-title">Dossiers Validés</h6>
+                <h2 class="stat-number">{{ demandesValidees }}</h2>
+                <a routerLink="/admin/demandes" class="stat-link">Voir</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card stat-card--danger">
               <div class="card-icon"><i class="bi bi-x-circle-fill"></i></div>
               <div class="card-content">
-                <h6 class="stat-title">Dossiers Rejetés</h6>
-                <h2 class="stat-number">{{ dossiersRejetes }}</h2>
+                <h6 class="stat-title">Dossiers Refusés</h6>
+                <h2 class="stat-number">{{ demandesRefusees }}</h2>
                 <a routerLink="/admin/demandes" class="stat-link">Voir les détails</a>
               </div>
             </div>

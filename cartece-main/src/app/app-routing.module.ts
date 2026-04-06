@@ -3,6 +3,7 @@ import { RouterModule, Routes, ExtraOptions } from '@angular/router';
 import { HomeComponent } from './widgets/home/home.component';
  import { LayoutComponent } from './widgets/layout/layout.component';
 import { MerchantLayoutComponent } from './widgets/merchant-layout/merchant-layout.component';
+import { roleGuard } from './core/guards/role.guard';
 const routes: Routes = [
   {
     path: 'accueil', component: HomeComponent, children: [
@@ -13,6 +14,8 @@ const routes: Routes = [
   {
     path: 'commercant',
     component: MerchantLayoutComponent,
+    canActivate: [roleGuard],
+    data: { role: 'COMMERCANT' },
     children: [
       {
         path: '',

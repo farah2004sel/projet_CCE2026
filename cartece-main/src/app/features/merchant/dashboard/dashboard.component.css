@@ -41,7 +41,9 @@
 .bg-soft-primary { background-color: rgba(255, 77, 41, 0.1); }
 .bg-soft-warning { background-color: rgba(255, 193, 7, 0.1); }
 .bg-soft-success { background-color: rgba(40, 167, 69, 0.1); }
-.bg-soft-danger { background-color: rgba(220, 53, 69, 0.1); }
+.bg-soft-danger  { background-color: rgba(220, 53, 69, 0.1); }
+.bg-soft-info    { background-color: rgba(13, 202, 240, 0.12); }
+.text-info       { color: #0dcaf0 !important; }
 
  .btn-gradient-primary {
   background: linear-gradient(135deg, #ff4d29 0%, #ff6b4a 100%);
@@ -172,4 +174,5 @@
   left: 0 !important;
   box-shadow: 0 0 0 4px rgba(255,255,255,1);
 }
+.bg-info { background-color: #0dcaf0 !important; }
 .smaller { font-size: 0.75rem; }

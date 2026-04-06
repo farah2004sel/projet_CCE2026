@@ -28,7 +28,8 @@ export class DossierDetailComponent implements OnInit {
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     const userData = this.authService.getProfileData();
-    const userId = userData?.userId || userData?.id;
+    const userRole = userData?.role?.roleName || userData?.roleName;
+    const userId = userData?.userId || (userRole !== 'ADMIN' ? userData?.id : null);
 
     forkJoin({
       request: this.requestService.getRequestById(id).pipe(

@@ -15,8 +15,10 @@ export class DashboardComponent implements OnInit {
 
   totalUsers = 0;
   totalCommercants = 0;
-  demandesActives = 0;
-  dossiersRejetes = 0;
+  demandesEnAttente = 0;
+  demandesEnCours = 0;
+  demandesValidees = 0;
+  demandesRefusees = 0;
 
   recentDemandes: Request[] = [];
   recentActivities: { icon: string; color: string; title: string; time: string }[] = [];
@@ -53,11 +55,10 @@ export class DashboardComponent implements OnInit {
         new Date(b.dateAdded).getTime() - new Date(a.dateAdded).getTime()
       );
 
-      this.demandesActives = demandes.filter(d =>
-        d.status === 'Traitement' || d.status === 'En attente' || d.status === 'Informations à vérifier'
-      ).length;
-
-      this.dossiersRejetes = demandes.filter(d => d.status === 'Refusé').length;
+      this.demandesEnAttente = demandes.filter(d => d.status === 'En attente').length;
+      this.demandesEnCours   = demandes.filter(d => d.status === 'Traitement' || d.status === 'Informations à vérifier').length;
+      this.demandesValidees  = demandes.filter(d => d.status === 'Validé').length;
+      this.demandesRefusees  = demandes.filter(d => d.status === 'Refusé').length;
 
       this.recentDemandes = sorted.slice(0, 6);
       this.recentActivities = sorted.slice(0, 7).map(d => this.toActivity(d));

@@ -57,16 +57,24 @@
       <hr class="my-4">
 
       <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-pdf me-2"></i>Documents justificatifs</h5>
-      <div *ngIf="demande.documentPaths; else noDocs" class="d-flex flex-wrap gap-2">
-        <div *ngFor="let file of demande.documentPaths.split(';')">
-          <div *ngIf="file.trim()" class="btn-group shadow-sm">
-            <button class="btn btn-outline-primary" (click)="viewPDF(file.trim())">
-              <i class="bi bi-eye"></i> Voir le PDF
-            </button>
-            <button class="btn btn-primary" (click)="downloadPDF(file.trim())">
-              <i class="bi bi-download"></i>
-            </button>
-          </div>
+      <div *ngIf="demande.documentPaths; else noDocs" class="d-flex flex-wrap gap-3">
+        <div *ngFor="let file of demande.documentPaths.split(';'); let i = index">
+          <div *ngIf="file.trim()" class="border rounded-3 p-2 bg-white shadow-sm" style="min-width:200px;">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+              <span class="fw-semibold small text-dark">Document {{ i + 1 }}</span>
+            </div>
+            <p class="text-muted small text-truncate mb-2" style="max-width:180px;" [title]="file.trim()">
+              {{ file.trim() }}
+            </p>
+            <div class="btn-group w-100">
+              <button class="btn btn-sm btn-outline-primary" (click)="viewPDF(file.trim())">
+                <i class="bi bi-eye me-1"></i>Voir
+              </button>
+              <button class="btn btn-sm btn-primary" (click)="downloadPDF(file.trim())">
+                <i class="bi bi-download me-1"></i>Télécharger
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -75,7 +83,7 @@
       </ng-template>
     </div>
 
-    <div class="card shadow border-0 rounded-4 p-4 bg-light">
+    <div class="card shadow border-0 rounded-4 p-4 bg-light" *ngIf="demande">
       <h5 class="fw-bold mb-3">Expertise & Avis du Comité</h5>
       <textarea class="form-control border-0 shadow-sm mb-3" 
                 rows="4" 

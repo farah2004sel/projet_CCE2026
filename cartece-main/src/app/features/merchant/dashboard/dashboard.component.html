@@ -32,23 +32,23 @@
 
   <!-- STATS GRID -->
   <div class="row g-4 mb-5 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
-    
-    <!-- STAT 1: Total -->
-    <div class="col-md-3">
+
+    <!-- STAT 1: À vérifier -->
+    <div class="col-md col-sm-6">
       <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
-        <div class="icon-shape bg-soft-primary text-primary-accent rounded-circle mb-3 d-flex align-items-center justify-content-center">
-          <i class='bx bx-folder-open fs-3'></i>
+        <div class="icon-shape bg-soft-info text-info rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-revision fs-3'></i>
         </div>
-        <h5 class="text-muted fw-bold small text-uppercase mb-1">Total Demandes</h5>
-        <h2 class="fw-bolder mb-0 text-dark counter">{{ totalRequests }}</h2>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">À Vérifier</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ reviewRequests }}</h2>
         <div class="card-bg-icon">
-          <i class='bx bx-folder-open'></i>
+          <i class='bx bx-revision'></i>
         </div>
       </div>
     </div>
 
-    <!-- STAT 2: Pending -->
-    <div class="col-md-3">
+    <!-- STAT 2: En Cours -->
+    <div class="col-md col-sm-6">
       <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
         <div class="icon-shape bg-soft-warning text-warning rounded-circle mb-3 d-flex align-items-center justify-content-center">
           <i class='bx bx-time-five fs-3'></i>
@@ -61,8 +61,8 @@
       </div>
     </div>
 
-    <!-- STAT 3: Validated -->
-    <div class="col-md-3">
+    <!-- STAT 3: Validées -->
+    <div class="col-md col-sm-6">
       <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
         <div class="icon-shape bg-soft-success text-success rounded-circle mb-3 d-flex align-items-center justify-content-center">
           <i class='bx bx-check-shield fs-3'></i>
@@ -75,8 +75,8 @@
       </div>
     </div>
 
-    <!-- STAT 4: Rejected -->
-    <div class="col-md-3">
+    <!-- STAT 4: Refusées -->
+    <div class="col-md col-sm-6">
       <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
         <div class="icon-shape bg-soft-danger text-danger rounded-circle mb-3 d-flex align-items-center justify-content-center">
           <i class='bx bx-x-circle fs-3'></i>
@@ -88,6 +88,21 @@
         </div>
       </div>
     </div>
+
+    <!-- STAT 5: Total -->
+    <div class="col-md col-sm-6">
+      <div class="stat-card glass-card px-4 py-4 rounded-4 position-relative overflow-hidden">
+        <div class="icon-shape bg-soft-primary text-primary-accent rounded-circle mb-3 d-flex align-items-center justify-content-center">
+          <i class='bx bx-folder-open fs-3'></i>
+        </div>
+        <h5 class="text-muted fw-bold small text-uppercase mb-1">Total Demandes</h5>
+        <h2 class="fw-bolder mb-0 text-dark counter">{{ totalRequests }}</h2>
+        <div class="card-bg-icon">
+          <i class='bx bx-folder-open'></i>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div class="row g-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
@@ -210,27 +225,27 @@
       <!-- TIMELINE / NOTIFS -->
       <div class="dashboard-panel bg-white rounded-4 shadow-sm p-4">
         <h6 class="fw-bold text-dark mb-4 border-bottom pb-3 font-outfit">Activité Récente</h6>
-        
-        <div class="timeline ps-3 border-start border-2 border-light position-relative">
-          <div class="timeline-item mb-4 position-relative">
-            <span class="timeline-dot bg-primary-accent border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
+
+        <div *ngIf="recentActivities.length === 0" class="text-center py-3">
+          <i class='bx bx-time fs-2 text-muted opacity-25 d-block mb-2'></i>
+          <p class="text-muted small mb-0">Aucune activité récente.</p>
+        </div>
+
+        <div class="timeline ps-3 border-start border-2 border-light position-relative" *ngIf="recentActivities.length > 0">
+          <div *ngFor="let act of recentActivities; let last = last"
+               class="timeline-item position-relative"
+               [class.mb-4]="!last">
+            <span class="timeline-dot border border-white border-2 rounded-circle position-absolute start-0 translate-middle"
+                  [ngClass]="{
+                    'bg-success':       act.color === 'success',
+                    'bg-danger':        act.color === 'danger',
+                    'bg-warning':       act.color === 'warning',
+                    'bg-primary-accent':act.color === 'primary',
+                    'bg-info':          act.color === 'info'
+                  }"></span>
             <div class="ms-3">
-              <h6 class="fw-bold mb-1 small text-dark">Connexion Réussie</h6>
-              <p class="text-muted smaller mb-0">Aujourd'hui</p>
-            </div>
-          </div>
-          <div class="timeline-item mb-4 position-relative">
-            <span class="timeline-dot bg-warning border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
-            <div class="ms-3">
-              <h6 class="fw-bold mb-1 small text-dark">Mise à jour du profil</h6>
-              <p class="text-muted smaller mb-0">Récemment</p>
-            </div>
-          </div>
-          <div class="timeline-item position-relative">
-            <span class="timeline-dot bg-success border border-white border-2 rounded-circle position-absolute start-0 translate-middle"></span>
-            <div class="ms-3">
-              <h6 class="fw-bold mb-1 small text-dark">Inscription au portail</h6>
-              <p class="text-muted smaller mb-0">Première connexion</p>
+              <h6 class="fw-bold mb-1 small text-dark">{{ act.title }}</h6>
+              <p class="text-muted smaller mb-0">{{ act.time }}</p>
             </div>
           </div>
         </div>

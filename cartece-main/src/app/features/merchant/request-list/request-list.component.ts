@@ -24,8 +24,10 @@ export class RequestListComponent implements OnInit {
 
   ngOnInit(): void {
     this.authService.profileData$.subscribe((profile: any) => {
-      if (profile && (profile.userId || profile.id)) {
-        this.currentUserId = profile.userId || profile.id;
+      const userRole = profile?.role?.roleName || profile?.roleName;
+      const resolvedId = profile?.userId || (userRole !== 'ADMIN' ? profile?.id : null);
+      if (profile && resolvedId) {
+        this.currentUserId = resolvedId;
         this.loadRequests(this.currentUserId);
       }
     });

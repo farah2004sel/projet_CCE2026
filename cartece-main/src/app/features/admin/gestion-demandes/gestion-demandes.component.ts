@@ -75,6 +75,16 @@ export class GestionDemandesComponent implements OnInit {
     this.router.navigate(['/admin/demandes', req.id]);
   }
 
+  setProcessing(req: Request): void {
+    this.requestService.updateStatus(req.id, 'Traitement').subscribe({
+      next: () => {
+        req.status = 'Traitement';
+        this.showSuccess(`La demande ${req.reference} est maintenant en cours de traitement.`);
+      },
+      error: () => this.showError('Erreur lors de la mise en traitement.')
+    });
+  }
+
   openModal(req: Request, action: 'accept' | 'reject' | 'review'): void {
     this.selectedRequest = req;
     this.actionType = action;

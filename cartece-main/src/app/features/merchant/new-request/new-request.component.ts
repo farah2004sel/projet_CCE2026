@@ -47,7 +47,8 @@ export class NewRequestComponent implements OnInit {
 
      this.authService.profileData$.subscribe((data: any) => {
       this.profileData = data;
-      const userId = this.profileData?.userId || this.profileData?.id;
+      const userRole = this.profileData?.role?.roleName || this.profileData?.roleName;
+      const userId = this.profileData?.userId || (userRole !== 'ADMIN' ? this.profileData?.id : null);
 
       if (userId) {
         this.authService.getProfile(userId).subscribe(profile => {

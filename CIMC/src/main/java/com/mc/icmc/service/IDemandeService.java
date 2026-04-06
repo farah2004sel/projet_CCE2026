@@ -15,6 +15,7 @@ public interface IDemandeService {
     Demande validateRequest(Long id, String dateValidite, String dateEmission);
     Demande rejectRequest(Long id, String reason);
     Demande sendForReview(Long id);
+    Demande setProcessing(Long id);
     Demande findByDocument(String documentName);
 
 }

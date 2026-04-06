@@ -34,9 +34,7 @@ public class Admin implements ApplicationRunner {
          Users existingAdmin = userRepository.findByUserEmail(adminEmail).orElse(null);
 
         if (existingAdmin != null) {
-             existingAdmin.setUserPassword(passwordEncoder.encode(ADMIN_PASSWORD));
-            userRepository.save(existingAdmin);
-            logger.info("Admin déjà existant, mot de passe mis à jour avec succès.");
+            logger.info("Admin déjà existant, aucune modification.");
             return;
         }
 

@@ -117,6 +117,11 @@
                         (click)="openModal(req, 'reject')">
                   <i class="bx bx-x-circle text-danger fs-5"></i>
                 </button>
+                <button class="btn btn-sm btn-white border" title="Mettre en cours de traitement"
+                        [disabled]="req.status === 'Traitement' || req.status === 'Validé' || req.status === 'Annulée'"
+                        (click)="setProcessing(req)">
+                  <i class="bx bx-loader-circle text-info fs-5"></i>
+                </button>
                 <button class="btn btn-sm btn-white border" title="Informations à vérifier"
                         [disabled]="req.status === 'Validé' || req.status === 'Annulée'"
                         (click)="openModal(req, 'review')">

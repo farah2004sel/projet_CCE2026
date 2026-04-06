@@ -101,6 +101,13 @@ public class DemandeServiceImpl implements IDemandeService {
         demande.setStatus("Informations à vérifier");
         return demandeRepository.save(demande);
     }
+
+    @Override
+    public Demande setProcessing(Long id) {
+        Demande demande = findById(id);
+        demande.setStatus("Traitement");
+        return demandeRepository.save(demande);
+    }
      @Override
     public Demande updateDemande(Long id, Map<String, Object> updates) {
         Demande existing = demandeRepository.findById(id)

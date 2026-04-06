@@ -52,16 +52,15 @@
             </button>
 
             <!-- Modifier -->
-            <button class="btn btn-sm btn-success me-1"
-                    [disabled]="req.status !== 'En attente'"
-                    [ngClass]="{'opacity-50': req.status !== 'En attente'}"
+            <button *ngIf="req.status === 'En attente'"
+                    class="btn btn-sm btn-success me-1"
                     (click)="editRequest(req)">
               <i class="bx bx-edit-alt"></i>
             </button>
 
             <!-- Annuler -->
-            <button class="btn btn-sm btn-danger"
-                    [disabled]="req.status !== 'En attente'"
+            <button *ngIf="req.status === 'En attente'"
+                    class="btn btn-sm btn-danger"
                     (click)="cancelRequest(req)">
               <i class="bx bx-x"></i>
             </button>

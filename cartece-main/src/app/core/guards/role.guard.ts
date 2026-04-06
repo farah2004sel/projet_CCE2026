@@ -31,8 +31,12 @@ export const roleGuard: CanActivateFn = (route, state) => {
 
   const userRole = user.role?.roleName;
 
-  if (userRole !== expectedRole) {
-    router.navigate(['/']);
+  if (userRole?.toUpperCase() !== expectedRole?.toUpperCase()) {
+    if (userRole?.toUpperCase() === 'ADMIN') {
+      router.navigate(['/admin/dashboard']);
+    } else {
+      router.navigate(['/']);
+    }
     return false;
   }
 

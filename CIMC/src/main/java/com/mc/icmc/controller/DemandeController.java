@@ -221,6 +221,8 @@ public class DemandeController {
             d = demandeService.rejectRequest(id, body.get("reason"));
         } else if ("Informations à vérifier".equals(status)) {
             d = demandeService.sendForReview(id);
+        } else if ("Traitement".equals(status)) {
+            d = demandeService.setProcessing(id);
         } else {
             return ResponseEntity.badRequest().build();
         }
